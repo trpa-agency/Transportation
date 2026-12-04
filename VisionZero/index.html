@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision Zero Strategy: Zero traffic deaths and serious injuries by 2050 | TRPA</title>
+  <meta name="description" content="TRPA's 2024 Vision Zero Strategy aims to reduce traffic fatalities and serious injuries in the Lake Tahoe Region while increasing safe, healthy, and fair mobility for all." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lake Tahoe Region Vision Zero Strategy" />
+  <meta property="og:description" content="Zero traffic deaths and serious injuries on Tahoe roadways by 2050." />
+  <meta property="og:image" content="https://trpa-agency.github.io/Transportation/VisionZero/img/hero-east-shore-trail.jpg" />
+  <link rel="icon" type="image/png" href="img/trpa-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---------- base: Connecting Tahoe tokens (trpa-design-system, data-brand="connecting-tahoe") ---------- */
+    :root {
+      --ct-blue:#2B94D1; --ct-blue-text:#2273A3; --ct-teal:#044554; --ct-red:#BA5B53; --ct-red-text:#A7524B;
+      --ct-sage:#54746A; --ct-green:#98CA4D; --ct-green-text:#5D7B2F; --ct-gold:#E4CB3F;
+      --ct-blue-light:#E6F2F9; --ct-red-light:#F7EBEA; --ct-green-light:#F3F9EA;
+      --brand-primary:var(--ct-blue); --brand-primary-text:var(--ct-blue-text); --brand-dark:var(--ct-teal);
+      --brand-accent:var(--ct-red); --brand-accent-text:var(--ct-red-text);
+      --gray-text:#5F6B72; --gray-border:#DCE3E6; --page-bg:#F3F7F8; --white:#fff;
+      --shadow:0 2px 10px rgba(4,69,84,.16); --shadow-sm:0 1px 4px rgba(4,69,84,.06);
+      --radius:10px; --bar-h:64px; --wrap:1180px;
+      --font:'Lexend Deca',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    html,body{font-family:var(--font);color:var(--brand-dark);background:var(--white);line-height:1.6;font-size:16px;}
+    img{display:block;max-width:100%;}
+    a{color:var(--brand-primary-text);}
+    a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px;}
+    section[id]{scroll-margin-top:var(--bar-h);}
+    .skip{position:absolute;left:-999px;top:.5rem;background:#fff;color:var(--brand-dark);padding:.5rem .8rem;border-radius:6px;z-index:2000;}
+    .skip:focus{left:.5rem;}
+    .wrap{max-width:var(--wrap);margin:0 auto;padding:0 1.75rem;}
+    .band{padding:5rem 0;}
+    .band.tint{background:var(--page-bg);}
+    .kicker{font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-primary-text);margin-bottom:.35rem;}
+    h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:700;line-height:1.2;margin-bottom:.9rem;}
+    h3{font-size:1.1rem;font-weight:600;line-height:1.3;}
+    .center{text-align:center;}
+    .lede{font-size:1.08rem;}
+    .center.lede{max-width:46rem;margin:0 auto;}
+    .credit{font-size:.72rem;color:var(--gray-text);}
+    .btn{display:inline-flex;align-items:center;gap:.45rem;font:600 .95rem var(--font);text-decoration:none;padding:.72rem 1.3rem;border-radius:999px;border:2px solid transparent;cursor:pointer;}
+    .btn.primary{background:var(--ct-blue-text);color:#fff;}
+    .btn.primary:hover,.btn.primary:active{background:var(--ct-teal);}
+    .btn.ghost{color:#fff;border-color:rgba(255,255,255,.8);background:rgba(4,69,84,.3);}
+    .btn.ghost:hover,.btn.ghost:active{background:rgba(255,255,255,.16);border-color:#fff;}
+    .prose{max-width:46rem;}
+    .prose p,.prose ul{margin:0 0 1.1rem;font-size:1.04rem;}
+    .prose ul{padding-left:1.3rem;}
+    .prose li{margin-bottom:.3rem;}
+
+    /* ---------- BLOCK topbar ---------- */
+    header.topbar{position:sticky;top:0;z-index:1000;background:#fff;color:var(--brand-dark);box-shadow:var(--shadow-sm);border-bottom:3px solid var(--ct-blue);}
+    .bar{max-width:var(--wrap);margin:0 auto;height:var(--bar-h);padding:0 1.75rem;display:flex;align-items:center;gap:1rem;}
+    .bar .logo{flex-shrink:0;line-height:0;}
+    .bar .logo img{height:44px;width:auto;}
+    .bar .brand{display:flex;flex-direction:column;text-decoration:none;color:var(--brand-dark);line-height:1.15;flex-shrink:0;}
+    .bar .brand .agency{color:var(--gray-text);font-size:.64rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;}
+    .bar .brand .name{font-size:1.08rem;font-weight:700;}
+    nav.sections{display:flex;gap:.15rem;margin-left:auto;}
+    nav.sections a{color:var(--brand-dark);text-decoration:none;font-size:.82rem;font-weight:500;padding:.35rem .6rem;border-radius:999px;white-space:nowrap;}
+    nav.sections a:hover{background:var(--ct-blue-light);}
+    nav.sections a.on{background:var(--ct-teal);color:#fff;}
+
+    /* ---------- BLOCK hero (storycover) ---------- */
+    .hero{position:relative;min-height:calc(100vh - var(--bar-h));min-height:calc(100svh - var(--bar-h));display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ct-teal);}
+    .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,69,84,.15) 0%,rgba(4,69,84,.1) 30%,rgba(4,69,84,.6) 58%,rgba(4,69,84,.92) 100%);}
+    .hero-text{position:relative;z-index:1;max-width:var(--wrap);width:100%;margin:0 auto;padding:0 1.75rem 4.5rem;text-shadow:0 1px 12px rgba(0,30,40,.35);}
+    .hero .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#CFE6F4;}
+    .hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:700;line-height:1.02;letter-spacing:-.01em;margin:.35rem 0 .3rem;}
+    .hero .sub{font-size:clamp(1.15rem,2.4vw,1.6rem);font-weight:500;}
+    .hero .lede{max-width:40rem;font-size:1.05rem;margin:.9rem 0 1.6rem;color:#EEF6FA;}
+    .actions{display:flex;gap:.75rem;flex-wrap:wrap;}
+    .scroll-cue{position:absolute;z-index:1;left:50%;bottom:1.2rem;width:28px;height:28px;margin-left:-14px;border-right:2px solid rgba(255,255,255,.8);border-bottom:2px solid rgba(255,255,255,.8);transform:rotate(45deg);animation:cue 2.2s ease-in-out infinite;}
+    @keyframes cue{0%,100%{transform:translateY(0) rotate(45deg);opacity:.85;}50%{transform:translateY(6px) rotate(45deg);opacity:.4;}}
+
+    /* ---------- BLOCK links (PDF and app cards) ---------- */
+    .link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-top:2rem;}
+    a.tool{display:flex;gap:1.1rem;background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius);padding:1.2rem;text-decoration:none;color:var(--brand-dark);transition:border-color .12s,box-shadow .12s;}
+    a.tool:hover{border-color:var(--ct-blue);box-shadow:var(--shadow);}
+    a.tool img{width:96px;height:124px;object-fit:cover;border-radius:6px;border:1px solid var(--gray-border);flex-shrink:0;}
+    a.tool .body{display:flex;flex-direction:column;}
+    a.tool .head{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem;}
+    a.tool h3{flex:1;}
+    a.tool .chip{font-size:.66rem;font-weight:600;padding:.12rem .55rem;border-radius:999px;background:var(--ct-red-light);color:var(--ct-red-text);white-space:nowrap;}
+    a.tool p{font-size:.92rem;color:var(--gray-text);margin-bottom:.7rem;}
+    a.tool .open{margin-top:auto;font-size:.86rem;font-weight:600;color:var(--brand-primary-text);}
+
+    /* ---------- BLOCK split (text beside a figure) ---------- */
+    .two-col{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3.5rem;align-items:start;}
+    .two-col.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr);}
+    figure.side img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--gray-border);background:#fff;}
+    figure.side figcaption{font-size:.82rem;color:var(--gray-text);margin-top:.5rem;}
+    figure.side a{display:block;line-height:0;}
+
+    .note{font-size:.85rem;color:var(--gray-text);margin-top:.8rem;}
+
+    /* ---------- BLOCK principle-list (vertical Safe System principles) ---------- */
+    .principles{background:#fff;border:1px solid var(--gray-border);border-top:4px solid var(--ct-blue);border-radius:var(--radius);padding:1.5rem 1.6rem;}
+    .principles > h3{font-size:1.05rem;margin-bottom:1.1rem;}
+    ol.principle-list{list-style:none;margin:0;padding:0;}
+    ol.principle-list li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:.9rem;padding:.85rem 0;border-top:1px solid var(--gray-border);}
+    ol.principle-list li:first-child{border-top:0;padding-top:0;}
+    ol.principle-list .num{grid-row:1 / span 2;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--ct-teal);color:#fff;font-weight:600;font-size:.88rem;}
+    ol.principle-list h4{font-size:.98rem;font-weight:600;line-height:1.3;margin:.35rem 0 .2rem;}
+    ol.principle-list p{font-size:.9rem;color:var(--gray-text);margin:0;}
+    /* ---------- BLOCK lts-scale (vertical Level of Traffic Stress scale) ---------- */
+    ol.lts-scale{list-style:none;margin:1.6rem 0 0;padding:0;position:relative;}
+    ol.lts-scale li::before{content:"";position:absolute;left:17px;top:19px;bottom:-19px;width:4px;background:var(--c);}
+    ol.lts-scale li:last-child::before{display:none;}
+    ol.lts-scale li{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:1rem;padding:0 0 1.1rem;}
+    ol.lts-scale li:last-child{padding-bottom:0;}
+    ol.lts-scale .num{grid-row:1 / span 2;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--c);color:var(--on,#fff);font-weight:600;font-size:.88rem;border:3px solid #fff;box-shadow:0 0 0 1px var(--gray-border);}
+    /* Level colors match the Bicycle Level of Traffic Stress map */
+    ol.lts-scale li.l1{--c:#c5cfdd;--on:#044554;} ol.lts-scale li.l2{--c:#1d33fc;} ol.lts-scale li.l3{--c:#2bcaff;--on:#044554;}
+    ol.lts-scale li.l4{--c:#ffbb00;--on:#044554;} ol.lts-scale li.l45{--c:#ff0004;}
+    ol.lts-scale h3{font-size:1rem;margin:.45rem 0 .15rem;}
+    ol.lts-scale p{font-size:.92rem;color:var(--gray-text);margin:0;}
+    /* ---------- BLOCK list-gallery (roadmap list beside the advisory committee logos) ---------- */
+    ul.check{list-style:none;}
+    ul.check li{position:relative;padding:0 0 .75rem 2rem;font-size:1.04rem;}
+    ul.check li::before{content:"";position:absolute;left:0;top:.3rem;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--ct-green);}
+    ul.check li::after{content:"";position:absolute;left:.42rem;top:.52rem;width:.32rem;height:.58rem;border:solid var(--ct-teal);border-width:0 2px 2px 0;transform:rotate(45deg);}
+
+    /* ---------- BLOCK charts (crash data, Plotly) ---------- */
+    .chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2rem;}
+    figure.viz{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius);padding:1.2rem 1.2rem .9rem;min-width:0;}
+    figure.viz.wide{grid-column:1 / -1;}
+    figure.viz h3{font-size:1rem;}
+    figure.viz .fig-no{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);}
+    .viz-head{display:flex;gap:.6rem 1rem;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;}
+    .viz-select{display:flex;flex-direction:column;gap:.2rem;}
+    .viz-select > span{font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);}
+    .viz-select select{font:500 .88rem var(--font);color:var(--brand-dark);background:#fff;border:1px solid var(--gray-border);border-radius:999px;padding:.4rem 2rem .4rem .9rem;min-height:36px;cursor:pointer;appearance:none;
+      background-image:linear-gradient(45deg,transparent 50%,var(--brand-dark) 50%),linear-gradient(135deg,var(--brand-dark) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;}
+    .viz-select select:hover{border-color:var(--ct-blue);}
+    .viz-select select:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px;}
+    figure.viz .plot{height:330px;margin-top:.4rem;}
+    figure.viz.wide .plot{height:360px;}
+    figure.viz figcaption{font-size:.78rem;color:var(--gray-text);margin-top:.3rem;}
+    .chart-status{margin-top:1.5rem;padding:1rem 1.2rem;border-radius:var(--radius);background:var(--ct-red-light);color:var(--ct-red-text);display:none;}
+
+    /* ---------- BLOCK crash map ---------- */
+    .crash-map{margin:1.5rem 0 1rem;}
+    .charts-intro{margin-top:2.5rem;}
+    .charts-intro p{margin:0;}
+    .map-head h3{font-size:1.25rem;margin-bottom:.4rem;}
+    .map-head p{margin:0 0 1rem;font-size:.98rem;}
+    .map-filters{display:flex;flex-wrap:wrap;gap:.8rem 1rem;align-items:flex-end;margin-bottom:.8rem;}
+    .dd{position:relative;}
+    .dd summary{list-style:none;display:flex;align-items:center;gap:.5rem;font:500 .88rem var(--font);color:var(--brand-dark);background:#fff;border:1px solid var(--gray-border);border-radius:999px;padding:.4rem 2rem .4rem .9rem;min-height:36px;cursor:pointer;white-space:nowrap;
+      background-image:linear-gradient(45deg,transparent 50%,var(--brand-dark) 50%),linear-gradient(135deg,var(--brand-dark) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;}
+    .dd summary::-webkit-details-marker{display:none;}
+    .dd summary:hover,.dd[open] summary{border-color:var(--ct-blue);}
+    .dd summary:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px;}
+    .dd-dots{display:inline-flex;gap:3px;}
+    .dd-dots i,.dd-menu i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex-shrink:0;}
+    .dd-menu{position:absolute;z-index:20;top:calc(100% + 6px);left:0;min-width:240px;background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:.4rem;}
+    .dd-menu label{display:flex;align-items:center;gap:.55rem;font-size:.88rem;padding:.45rem .6rem;border-radius:6px;cursor:pointer;min-height:36px;}
+    .dd-menu label:hover{background:var(--ct-blue-light);}
+    .dd-menu input{accent-color:var(--ct-teal);margin:0;width:16px;height:16px;}
+    .map-reset{margin:.2rem 0 .9rem;}
+    .btn-reset{font:600 .84rem var(--font);color:var(--ct-blue-text);background:#fff;border:1.5px solid var(--ct-blue-text);border-radius:999px;padding:.4rem 1rem;min-height:36px;cursor:pointer;}
+    .btn-reset:hover,.btn-reset:active{background:var(--ct-blue-light);}
+    .btn-reset:disabled{opacity:.5;cursor:default;}
+    .btn-reset:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px;}
+    .map-count{font-size:.9rem;font-weight:600;margin-bottom:.5rem;}
+    .map-frame{position:relative;height:min(70vh,600px);min-height:420px;border:1px solid var(--gray-border);border-radius:var(--radius);overflow:hidden;background:var(--page-bg);}
+    #m-view{position:absolute;inset:0;}
+    .map-error{display:none;position:absolute;inset:auto 1rem 1rem 1rem;z-index:5;background:var(--ct-red-light);color:var(--ct-red-text);border-radius:8px;padding:.8rem 1rem;font-size:.9rem;}
+    .esri-view .esri-popup__main-container,.esri-view{font-family:var(--font);}
+    /* ---------- BLOCK contact and footer ---------- */
+    .contact-band{background:var(--page-bg);padding:2.5rem 0;border-top:1px solid var(--gray-border);}
+    .contact{display:inline-block;background:#fff;border:1px solid var(--gray-border);border-left:5px solid var(--ct-blue);border-radius:8px;padding:1rem 1.3rem;font-size:.95rem;}
+    .contact b{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:600;}
+    .logos{background:#fff;border-top:1px solid var(--gray-border);padding:2rem 0;}
+    .logos p{text-align:center;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);margin-bottom:1rem;}
+    .logos img{width:min(560px,100%);margin:0 auto;}
+    footer.site{background:var(--ct-teal);color:#CFE6F4;font-size:.84rem;padding:1.4rem 0;}
+    footer.site .wrap{display:flex;gap:1rem 2rem;flex-wrap:wrap;justify-content:space-between;align-items:center;}
+    footer.site a{color:#fff;font-weight:600;}
+
+    /* ---------- responsive ---------- */
+    @media (max-width:1100px){
+      nav.sections{display:none;}
+      }
+    @media (max-width:860px){
+      .band{padding:3.5rem 0;}
+      .two-col,.two-col.flip,.chart-grid{grid-template-columns:1fr;}
+      .two-col{gap:2rem;}
+          figure.viz .plot,figure.viz.wide .plot{height:300px;}
+    }
+    @media (max-width:560px){
+      .dd-menu{left:auto;right:0;min-width:220px;max-width:calc(100vw - 2rem);}
+      .bar{padding:0 1rem;gap:.6rem;}
+      .bar .brand .agency{display:none;}
+      .bar .logo img{height:38px;}
+        .wrap,.hero-text{padding-left:1rem;padding-right:1rem;}
+      a.tool img{width:72px;height:94px;}
+      figure.viz{padding:1rem .7rem .8rem;}
+    }
+    @media (max-width:400px){
+      .bar .brand{display:none;}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto;}
+      .scroll-cue{animation:none;}
+    }
+  </style>
+</head>
+<body data-brand="connecting-tahoe">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="bar">
+      <a class="logo" href="https://www.trpa.gov" target="_blank" rel="noopener"><img src="img/trpa-logo.png" alt="Tahoe Regional Planning Agency" /></a>
+      <a class="brand" href="#top"><span class="agency">Tahoe Regional Planning Agency</span><span class="name">Vision Zero</span></a>
+      <nav class="sections" aria-label="Sections">
+        <a href="#what">What is Vision Zero</a><a href="#getting-to-zero">Getting to zero</a><a href="#crash-data">Crash data</a><a href="#high-injury-network">High injury network</a><a href="#traffic-stress">Traffic stress</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- BLOCK hero (storycover) -->
+    <section class="hero" id="top">
+      <img src="img/hero-east-shore-trail.jpg" alt="People walking and biking on the Tahoe East Shore Trail beside State Route 28, with cars on the highway and Lake Tahoe below" fetchpriority="high" />
+      <div class="hero-text">
+        <p class="eyebrow">Lake Tahoe Region</p>
+        <h1>Vision Zero Strategy</h1>
+        <p class="sub">Zero traffic deaths and serious injuries by 2050</p>
+        <p class="lede">This strategy aims to reduce traffic fatalities and serious injuries while increasing safe, healthy, and fair mobility for all.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.trpa.gov/wp-content/uploads/Final-2024-Vision-Zero-Strategy.pdf" target="_blank" rel="noopener">Read the strategy</a>
+          <a class="btn ghost" href="#crash-data">See the crash data</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#strategy" aria-label="Scroll to the strategy"></a>
+    </section>
+
+    <!-- BLOCK links (PDF embeds) -->
+    <section class="band" id="strategy">
+      <div class="wrap">
+        <p class="kicker">The strategy</p>
+        <h2>Read the final Vision Zero Strategy</h2>
+        <p class="lede prose">The TRPA Governing Board unanimously endorsed the strategy in February 2024.</p>
+        <div class="link-grid">
+          <a class="tool" href="https://www.trpa.gov/wp-content/uploads/Final-2024-Vision-Zero-Strategy.pdf" target="_blank" rel="noopener">
+            <img src="img/strategy-cover.jpg" alt="" loading="lazy" />
+            <div class="body"><div class="head"><h3>2024 Vision Zero Strategy</h3><span class="chip">PDF</span></div><p>The full strategy: crash analysis, public engagement, equity, proposed strategies, and the project list.</p><span class="open">Open the PDF &rarr;</span></div>
+          </a>
+          <a class="tool" href="https://www.trpa.gov/wp-content/uploads/Vision-Zero-Spanish-Summary.pdf" target="_blank" rel="noopener" hreflang="es">
+            <img src="img/strategy-summary-es-cover.jpg" alt="" loading="lazy" />
+            <div class="body"><div class="head"><h3 lang="es">Estrategia Visión Cero</h3><span class="chip">PDF</span></div><p lang="es">Resumen en español de la Estrategia Visión Cero.</p><span class="open">Abrir el PDF &rarr;</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK split + principle-list (What is Vision Zero) -->
+    <section class="band tint" id="what">
+      <div class="wrap">
+        <div class="two-col">
+          <div class="prose">
+            <p class="kicker">What is Vision Zero?</p>
+            <h2>A traffic safety approach that designs for human mistakes</h2>
+            <p>Vision Zero is an approach to traffic safety that seeks to eliminate all traffic fatalities and serious injuries. Vision Zero seeks to move away from the traditional approach to traffic safety that assumes perfect human behavior and toward a systemic approach that designs for human mistakes.</p>
+            <p>The Vision Zero concept originated in Sweden in 1997. Zero roadway fatalities and serious injuries is an ambitious goal, but it is possible. Since Sweden implemented Vision Zero in the 1990s, serious injuries and deaths have fallen by half while traffic volumes have increased. The country now has one of the lowest traffic fatality rates in the world.</p>
+            <p>More than 45 cities, counties, and regions in the United States have adopted Vision Zero. New York City adopted a Vision Zero plan in 2014 and has since seen a 27 percent decline in fatalities and a 44 percent decrease in pedestrian deaths (Vision Zero Network).</p>
+            <p>Vision Zero aims to improve safety for all road users, particularly our most vulnerable road users, including older adults, children, bicyclists, and pedestrians.</p>
+          </div>
+          <div class="principles">
+            <h3>The Safe System approach is shaped by six principles</h3>
+            <ol class="principle-list">
+              <li><span class="num">1</span><h4>Death and serious injuries are unacceptable</h4><p>Human life and health are the top priorities in the transportation system.</p></li>
+              <li><span class="num">2</span><h4>Humans make mistakes</h4><p>The transportation system can be designed and operated to accommodate human mistakes and avoid death and serious injuries when a crash occurs.</p></li>
+              <li><span class="num">3</span><h4>Humans are vulnerable</h4><p>People without an outside shield, including pedestrians, bicyclists, scooter users, and road workers, face a higher risk.</p></li>
+              <li><span class="num">4</span><h4>Responsibility is shared</h4><p>Safety on the road is not the sole responsibility of road users.</p></li>
+              <li><span class="num">5</span><h4>Safety is proactive</h4><p>Crash data may not tell the full story, so TRPA also looks at roadway characteristics.</p></li>
+              <li><span class="num">6</span><h4>Redundancy is crucial</h4><p>Vision Zero builds redundancy into safety measures to reduce the consequences of human errors and other factors that can lead to crashes.</p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK list-gallery (How do we get to zero) -->
+    <section class="band tint" id="getting-to-zero">
+      <div class="wrap">
+        <div class="two-col flip">
+          <div class="prose">
+            <p class="kicker">How do we get to zero?</p>
+            <h2>The strategy's roadmap</h2>
+            <p>The Vision Zero Strategy outlines TRPA's roadmap to Vision Zero, including:</p>
+            <ul class="check">
+              <li>A data-driven approach</li>
+              <li>Collaboration across agencies</li>
+              <li>Robust public engagement</li>
+              <li>Integration of equity</li>
+              <li>A comprehensive list of projects and strategies</li>
+              <li>Proposed updates of our policies and procedures</li>
+            </ul>
+          </div>
+          <figure class="side">
+            <img src="img/advisory-committee-logos.png" alt="Logos of technical advisory committee members, including Caltrans, California Highway Patrol, Nevada DOT, Placer County, the Federal Highway Administration, the Lake Tahoe Bicycle Coalition, Tahoe Transportation District, Achieve Tahoe, and local sheriff, police, and fire agencies" loading="lazy" />
+            <figcaption>Some of the technical advisory committee stakeholders</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BLOCK charts (Chapter 2 figures rebuilt from the crash layer) -->
+    <section class="band" id="crash-data">
+      <div class="wrap">
+        <div class="prose">
+          <p class="kicker">Crash data</p>
+          <h2>Ten years of injury crashes, <span data-stat="years">2015 to 2024</span></h2>
+        </div>
+        <!-- BLOCK crash map (live from the crash layer; also the cross-site access test) -->
+        <div class="crash-map" id="crash-map">
+          <div class="map-head prose">
+            <h3>Crash map</h3>
+            <p>This map displays the latest crash data currently available from Statewide Integrated Traffic Records System (SWITRS) and Nevada Department of Transportation (NDOT), showing reported crashes from <span data-map-year="first">2013</span> through <span data-map-year="last">2024</span>. Users can filter crashes by jurisdiction, year, mode, or crash severity, and the map will automatically update. Crash data does not include any personal information.</p>
+          </div>
+          <div class="map-filters" aria-label="Crash map filters">
+            <label class="viz-select"><span>Jurisdiction</span><select id="m-juris"><option value="">Tahoe Region</option></select></label>
+            <label class="viz-select"><span>From</span><select id="m-from"></select></label>
+            <label class="viz-select"><span>To</span><select id="m-to"></select></label>
+            <label class="viz-select"><span>Mode</span><select id="m-mode">
+              <option value="">All modes</option><option value="ped">Pedestrian</option><option value="bike">Bicycle</option><option value="moto">Motorcycle</option><option value="veh">Vehicle only</option>
+            </select></label>
+            <div class="viz-select"><span id="m-sev-label">Severity</span>
+              <details class="dd" id="m-sev">
+                <summary aria-labelledby="m-sev-label m-sev-text"><span class="dd-dots" aria-hidden="true"></span><span class="dd-text" id="m-sev-text">All severities</span></summary>
+                <div class="dd-menu" role="group" aria-labelledby="m-sev-label">
+                  <label><input type="checkbox" value="Fatal" checked /><i style="background:#d11919"></i>Fatal</label>
+                  <label><input type="checkbox" value="Severe injury" checked /><i style="background:#fa7e02"></i>Serious injury</label>
+                  <label><input type="checkbox" value="Other visible injury" checked /><i style="background:#4074cf"></i>Other visible injury</label>
+                  <label><input type="checkbox" value="Complaint of pain" checked /><i style="background:#f0f024"></i>Complaint of pain</label>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div class="map-reset"><button type="button" class="btn-reset" id="m-reset" disabled title="Available once the map loads">Reset filters</button></div>
+          <p class="map-count" id="m-count" role="status" aria-live="polite">Loading crashes&hellip;</p>
+          <div class="map-frame"><div id="m-view" aria-label="Map of injury crashes in the Lake Tahoe Region"></div>
+            <p class="map-error" id="m-error" role="alert"></p></div>
+          <p class="note">Source: TRPA crash layer (SWITRS and NDOT).</p>
+        </div>
+        <div class="prose charts-intro">
+          <p>These charts update the crash analysis in Chapter 2 of the strategy with the most recent 10 years of crash data. Property damage only crashes are left out because California does not report them.</p>
+        </div>
+        <p class="chart-status" id="chart-status" role="status">The crash charts could not load data from TRPA's map server. Please try again later.</p>
+        <div class="chart-grid">
+          <figure class="viz wide">
+            <span class="fig-no">Strategy figure 2.1</span>
+            <div class="viz-head">
+              <h3>Fatal and serious injury crashes by year</h3>
+              <label class="viz-select"><span>Jurisdiction</span>
+                <select id="year-juris"><option value="">Tahoe Region</option></select>
+              </label>
+            </div>
+            <div class="plot" id="c-year" role="img" aria-label="Stacked bar chart of fatal and serious injury crashes by year"></div>
+            <figcaption>Totals above each bar. El Dorado County excludes the City of South Lake Tahoe.</figcaption>
+          </figure>
+          <figure class="viz">
+            <span class="fig-no">Strategy figure 2.4</span>
+            <div class="viz-head">
+              <h3>Percent of crashes by mode and severity</h3>
+              <label class="viz-select"><span>Jurisdiction</span>
+                <select id="mode-juris"><option value="">Tahoe Region</option></select>
+              </label>
+            </div>
+            <div class="plot" id="c-mode" role="img" aria-label="Stacked percent bar chart of crashes by mode for all injury, fatal and serious, and fatal crashes"></div>
+            <figcaption>Mode is the most vulnerable party involved: pedestrian, then bicycle, then motorcycle. Percentages from small counts (n) can swing widely.</figcaption>
+          </figure>
+          <figure class="viz">
+            <span class="fig-no">Strategy figure 2.7</span>
+            <div class="viz-head">
+              <h3>Fatal and serious injury crashes by lighting</h3>
+              <label class="viz-select"><span>Jurisdiction</span>
+                <select id="light-juris"><option value="">Tahoe Region</option></select>
+              </label>
+            </div>
+            <div class="plot" id="c-light" role="img" aria-label="Stacked percent bar chart of fatal and serious injury crashes by lighting for each mode"></div>
+            <figcaption>Share of each mode's fatal and serious injury crashes. Percentages from small counts (n) can swing widely.</figcaption>
+          </figure>
+          <figure class="viz wide">
+            <span class="fig-no">Strategy figure 2.5</span>
+            <h3>Injury crashes by month and mode</h3>
+            <div class="plot" id="c-month" role="img" aria-label="Line chart of injury crashes by month for vehicle or motorcycle only, pedestrian, and bicycle crashes"></div>
+            <figcaption>Months run December to November so each season stays together. Total crashes for the 10 years.</figcaption>
+          </figure>
+          <figure class="viz wide">
+            <span class="fig-no">Strategy figure 2.6</span>
+            <h3>Fatal and serious injury crashes by month</h3>
+            <div class="plot" id="c-fsmonth" role="img" aria-label="Line chart of fatal and serious injury crashes by month"></div>
+            <figcaption>All modes. Total crashes for the 10 years.</figcaption>
+          </figure>
+          <figure class="viz">
+            <span class="fig-no">Strategy section 2.3</span>
+            <h3>Crash types</h3>
+            <div class="plot" id="c-type" role="img" aria-label="Bar chart of crash types as a percent of injury crashes and of fatal and serious injury crashes"></div>
+            <figcaption>Hit object, overturned, and vehicle and pedestrian are California categories. Non-collision is a Nevada category.</figcaption>
+          </figure>
+          <figure class="viz">
+            <span class="fig-no">Strategy section 2.3</span>
+            <h3>Primary crash factors in fatal and serious injury crashes</h3>
+            <div class="plot" id="c-factor" role="img" aria-label="Bar chart of the five primary crash factors as a percent of fatal and serious injury crashes"></div>
+            <figcaption>From the violation recorded on each crash report. A crash can count toward more than one factor.</figcaption>
+          </figure>
+        </div>
+        <p class="note" id="chart-source">Source: TRPA crash data from the California Statewide Integrated Traffic Records System (SWITRS) and the Nevada Department of Transportation (NDOT).</p>
+
+
+      </div>
+    </section>
+
+    <!-- BLOCK split (High Injury Network) -->
+    <section class="band tint" id="high-injury-network">
+      <div class="wrap two-col">
+        <div class="prose">
+          <h2 class="kicker">High Injury Network</h2>
+          <p>High Injury Networks (HIN) are a key strategy for transportation agencies to begin to address traffic fatalities and injuries. HINs identify streets with a higher concentration of injury crashes and serve as a tool to guide investment in safety projects. TRPA used Statewide Integrated Traffic Records System (SWITRS) and Nevada Department of Transportation (NDOT) crash data from 2013 to 2021 to produce High Injury Networks for vehicle, pedestrian, and bicycle injuries in the Lake Tahoe Basin. Each High Injury Network represents the streets and roads that make up 65 percent of the crash victims for that mode.</p>
+          <p>Disadvantaged communities identified by the Transportation Equity Study, called Community Priority Zones, are overlaid on top of the High Injury Network. An equity-centered approach to Vision Zero planning ensures that all individuals, regardless of their socioeconomic background, race, age, or ability, have equal access to safe transportation. It also ensures that safety projects within disadvantaged communities are prioritized for funding and implementation. The HIN will be updated as new crash data becomes available, approximately annually.</p>
+          <p>Read the <a href="https://github.com/trpa-agency/Transportation" target="_blank" rel="noopener">technical methodology</a> for Tahoe's High Injury Network analysis. The methodology was largely based on the one used by the <a href="https://transportation-safety-scag.hub.arcgis.com/pages/high-injury-network" target="_blank" rel="noopener">Southern California Association of Governments</a>, with adjustments to fit Tahoe's rural context.</p>
+        </div>
+        <a class="tool" href="https://trpa.maps.arcgis.com/apps/instant/exhibit/index.html?appid=dde3fefffd6d41729534887afdabb0f7" target="_blank" rel="noopener" style="flex-direction:column">
+          <img src="img/hin-map-thumb.jpg" alt="Map of the Lake Tahoe Basin showing vehicle, bicycle, and pedestrian High Injury Network segments and Community Priority Zones" loading="lazy" style="width:100%;height:auto" />
+          <div class="body" style="margin-top:.8rem"><div class="head"><h3>High Injury Network maps</h3><span class="chip">Large screens</span></div><span class="open">Open the maps &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- BLOCK split + lts-scale (Level of Traffic Stress) -->
+    <section class="band" id="traffic-stress">
+      <div class="wrap">
+        <div class="two-col">
+          <div class="prose">
+            <h2 class="kicker">Bicycle Level of Traffic Stress analysis</h2>
+            <p>We recognize that crash data doesn't always tell the full story. Crashes may go unreported if injuries are minor, crash reports may be incomplete, or there may be locations where people feel stress while traveling but haven't been involved in a crash.</p>
+            <p>The Active Transportation Plan developed a Bicycle Level of Traffic Stress (BLTS) analysis, which aims to quantify the stress that bicyclists feel while traveling along a segment or through an intersection.</p>
+            <ol class="lts-scale" aria-label="Bicycle Level of Traffic Stress scale">
+              <li class="l1"><span class="num">1</span><h3>Low stress: all ages and abilities</h3><p>Roadway and intersection crossings would be comfortable for children and traffic-intolerant riders.</p></li>
+              <li class="l2"><span class="num">2</span><h3>Moderately low stress: interested but concerned</h3><p>Comfortable for people interested in cycling but concerned about the safety and stress of riding in the transportation network.</p></li>
+              <li class="l3"><span class="num">3</span><h3>Moderately high stress: enthusiastic and confident</h3><p>Comfortable for enthused and confident riders.</p></li>
+              <li class="l4"><span class="num">4</span><h3>High stress: strong and fearless</h3><p>Comfortable for only the strong and fearless.</p></li>
+              <li class="l45"><span class="num">4.5</span><h3>Exceptionally high stress: strong and fearless</h3><p>Typically narrow roads with high speeds and a small shoulder or none, where strong and fearless cyclists must take the travel lane.</p></li>
+            </ol>
+          </div>
+          <a class="tool" href="https://trpa.maps.arcgis.com/apps/instant/portfolio/index.html?appid=a6a4f25312fd4735ac669cc67ce1a1a6" target="_blank" rel="noopener" style="flex-direction:column">
+            <img src="img/bicycle-lts-segments.jpg" alt="Map of Bicycle Level of Traffic Stress by road segment around Lake Tahoe. Most highway segments around the lake are high stress, with lower-stress segments in town centers." loading="lazy" style="width:100%;height:auto" />
+            <div class="body" style="margin-top:.8rem"><div class="head"><h3>Bicycle Level of Traffic Stress maps</h3><span class="chip">Interactive</span></div><p>Segments and intersections by stress level.</p><span class="open">Open the maps &rarr;</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK contact -->
+    <section class="contact-band" id="contact">
+      <div class="wrap"><div class="contact"><b>Contact</b>Rachael Shaw, Associate Transportation Planning Analyst<br />Tahoe Regional Planning Agency<br /><a href="mailto:rshaw@trpa.gov">rshaw@trpa.gov</a> | <a href="tel:+17755895267">775-589-5267</a></div></div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>Lake Tahoe Region Vision Zero Strategy, Tahoe Regional Planning Agency</span>
+      <span><a href="https://www.trpa.gov" target="_blank" rel="noopener">trpa.gov</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script>
+    // ---------- BLOCK charts: Chapter 2 figures, drawn from the live summary below ----------
+    const C = { blue:"#2B94D1", teal:"#044554", red:"#BA5B53", green:"#98CA4D", sage:"#54746A", gold:"#E4CB3F", gray:"#C9D1D5",
+                ink:"#044554", muted:"#5F6B72", grid:"#E6ECEE", line:"#DCE3E6" };
+    // Fixed hue per entity, validated for colorblind separation in this stacking order
+    const MODE_COLOR = { "Vehicle only":C.teal, "Motorcycle":C.blue, "Pedestrian":C.red, "Bicycle":C.green,
+                         "Vehicle or motorcycle only":C.teal, "Pedestrian involved":C.red, "Bicycle involved":C.green };
+    // Severity colors match the Lake Tahoe Crash Data Dashboard
+    const SEV = { fatal:"#d11919", serious:"#fa7e02", visible:"#4074cf", pain:"#f0f024" };
+    const SEV_ALPHA = 0.75;  // softens the dashboard colors on the page
+    const soften = (hex, a = SEV_ALPHA) => `rgba(${[1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(",")},${a})`;
+    const LIGHT_COLOR = { "Daylight":C.gold, "Dark, street lights":C.blue, "Dark, no street lights":C.teal, "Dusk or dawn":C.sage, "Unknown":C.gray };
+    const FONT = "Lexend Deca, system-ui, sans-serif";
+    const MONTHS = ["Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
+    const MONTH_IDX = [12,1,2,3,4,5,6,7,8,9,10,11];
+    const CONFIG = { displayModeBar:false, responsive:true };
+    const pct = (n, d) => d ? Math.round(n / d * 100) : 0;
+    const layout = extra => Object.assign({
+      font:{ family:FONT, color:C.ink, size:12 }, paper_bgcolor:"transparent", plot_bgcolor:"transparent",
+      margin:{ t:10, r:10, b:40, l:44 }, hoverlabel:{ font:{ family:FONT } },
+      xaxis:{ gridcolor:C.grid, linecolor:C.line, fixedrange:true }, yaxis:{ gridcolor:C.grid, linecolor:C.line, zeroline:false, fixedrange:true },
+      legend:{ orientation:"h", y:-0.18, x:0, font:{ size:11 } }, bargap:0.28
+    }, extra);
+    const seasonShapes = ["Winter","Spring","Summer","Fall"].map((s, i) => ({
+      type:"rect", xref:"x", yref:"paper", x0:i * 3 - 0.5, x1:i * 3 + 2.5, y0:0, y1:1, layer:"below", line:{ width:0 },
+      fillcolor: i % 2 ? "rgba(0,0,0,0)" : "rgba(43,148,209,0.06)" }));
+    const seasonLabels = ["Winter","Spring","Summer","Fall"].map((s, i) => ({
+      xref:"x", yref:"paper", x:i * 3 + 1, y:1.02, text:s, showarrow:false, font:{ size:11, color:C.muted }, yanchor:"bottom" }));
+
+    function draw(d){
+      const [y0, y1] = d.meta.years;
+      document.querySelectorAll('[data-stat="years"]').forEach(e => e.textContent = `${y0} to ${y1}`);
+
+      const sum = a => a.reduce((t, v) => t + v, 0);
+
+      // 2.1 by year, with a jurisdiction selector (defaults to the Tahoe Region)
+      // Jurisdiction selectors: each chart has its own, defaulting to the Tahoe Region
+      const jurisSelect = (id, keys, draw) => {
+        const el = document.getElementById(id);
+        keys.forEach(k => el.add(new Option(k, k)));
+        el.addEventListener("change", () => draw(el.value));
+        draw("");
+      };
+      const juris = d.by_year_jurisdiction || {};
+      const drawYear = key => {
+        const src = key ? juris[key] : d.by_year, years = d.by_year.years;
+        const tot = years.map((_, i) => src.fatal[i] + src.serious[i]);
+        Plotly.react("c-year", [
+          { type:"bar", name:"Serious injury", x:years, y:src.serious, marker:{ color:soften(SEV.serious), line:{ color:"#fff", width:2 } },
+            text:src.serious.map(v => v >= 3 ? v : ""), textposition:"inside", insidetextanchor:"middle", textangle:0, textfont:{ color:C.ink }, hovertemplate:"%{y} serious injury<extra></extra>" },
+          { type:"bar", name:"Fatal", x:years, y:src.fatal, marker:{ color:soften(SEV.fatal), line:{ color:"#fff", width:2 } },
+            text:src.fatal.map(v => v >= 4 ? v : ""), textposition:"inside", insidetextanchor:"middle", textangle:0, textfont:{ color:"#fff" }, hovertemplate:"%{y} fatal<extra></extra>" }
+        ], layout({ barmode:"stack", hovermode:"x unified", legend:{ orientation:"h", y:-0.18, x:0, traceorder:"reversed", font:{ size:11 } },
+          xaxis:{ dtick:1, fixedrange:true, linecolor:C.line },
+          yaxis:{ gridcolor:C.grid, zeroline:false, fixedrange:true, rangemode:"tozero", range:[0, Math.max(4, ...tot) * 1.15], title:{ text:"Crashes", font:{ size:11 } } },
+          annotations: years.map((x, i) => ({ x, y:tot[i], text:`<b>${tot[i]}</b>`, showarrow:false, yanchor:"bottom", font:{ size:12, color:C.ink } })) }), CONFIG);
+        document.getElementById("c-year").setAttribute("aria-label", `Stacked bar chart of fatal and serious injury crashes by year, ${key || "Tahoe Region"}`);
+      };
+      jurisSelect("year-juris", Object.keys(juris), drawYear);
+
+      // 2.4 by mode and severity (percent), by jurisdiction
+      const modes = d.by_mode.modes, nLabel = n => `n = ${n.toLocaleString("en-US")}`;
+      const drawMode = key => {
+        const G = key ? d.by_mode_jurisdiction[key] : d.by_mode.groups, groups = Object.keys(G);
+        const xl = groups.map(g => `${g.replace(" crashes","")}<br><span style="font-size:10px">${nLabel(G[g].n)}</span>`);
+        Plotly.react("c-mode", modes.map((m, mi) => {
+          const vals = groups.map(g => pct(G[g].counts[mi], G[g].n));
+          return { type:"bar", name:m, x:xl, y:vals, customdata:groups.map(g => G[g].counts[mi]),
+            marker:{ color:MODE_COLOR[m], line:{ color:"#fff", width:2 } },
+            text:vals.map(v => v >= 8 ? v + "%" : ""), textposition:"inside", insidetextanchor:"middle", textangle:0,
+            textfont:{ color: m === "Bicycle" ? C.ink : "#fff", size:11 },
+            hovertemplate:`${m}: %{y}% (%{customdata} crashes)<extra></extra>` };
+        }), layout({ barmode:"stack", hovermode:"x unified", margin:{ t:10, r:10, b:58, l:44 },
+          yaxis:{ ticksuffix:"%", range:[0,100], gridcolor:C.grid, fixedrange:true }, xaxis:{ fixedrange:true, linecolor:C.line },
+          legend:{ orientation:"h", y:-0.24, x:0, font:{ size:11 } },
+          annotations: groups.map((g, i) => G[g].n ? null : { x:xl[i], y:50, text:"No crashes", showarrow:false, font:{ size:11, color:C.muted } }).filter(Boolean) }), CONFIG);
+      };
+      jurisSelect("mode-juris", Object.keys(d.by_mode_jurisdiction || {}), drawMode);
+
+      // 2.7 lighting by mode (percent, horizontal), by jurisdiction
+      const lg = d.lighting;
+      const drawLight = key => {
+        const M = key ? d.lighting_jurisdiction[key] : lg.modes, lmodes = Object.keys(M);
+        const yl = lmodes.map(m => `${m.replace(" involved","").replace("Vehicle or motorcycle only","Vehicle or motorcycle")}<br><span style="font-size:10px">${nLabel(sum(M[m]))}</span>`);
+        Plotly.react("c-light", lg.groups.map((g, gi) => {
+          const vals = lmodes.map(m => pct(M[m][gi], sum(M[m])));
+          return { type:"bar", orientation:"h", name:g, y:yl, x:vals,
+            customdata:lmodes.map(m => M[m][gi]), marker:{ color:LIGHT_COLOR[g], line:{ color:"#fff", width:2 } },
+            text:vals.map(v => v >= 8 ? v + "%" : ""), textposition:"inside", insidetextanchor:"middle", textangle:0,
+            textfont:{ color: (g === "Daylight" || g === "Unknown") ? C.ink : "#fff", size:11 },
+            hovertemplate:`${g}: %{x}% (%{customdata} crashes)<extra></extra>` };
+        }), layout({ barmode:"stack", hovermode:"y unified", margin:{ t:10, r:10, b:60, l:140 },
+          xaxis:{ ticksuffix:"%", range:[0,100], gridcolor:C.grid, fixedrange:true }, yaxis:{ autorange:"reversed", fixedrange:true },
+          legend:{ orientation:"h", y:-0.22, x:0, font:{ size:11 } },
+          annotations: lmodes.map((m, i) => sum(M[m]) ? null : { y:yl[i], x:50, text:"No crashes", showarrow:false, font:{ size:11, color:C.muted } }).filter(Boolean) }), CONFIG);
+      };
+      jurisSelect("light-juris", Object.keys(d.lighting_jurisdiction || {}), drawLight);
+
+      // 2.5 injury crashes by month and mode
+      const mm = d.by_month_mode;
+      const reorder = arr => MONTH_IDX.map(m => arr[mm.months.indexOf(m)]);
+      const series = Object.keys(mm.series);
+      Plotly.newPlot("c-month", series.map(s => {
+        const y = reorder(mm.series[s]);
+        return { type:"scatter", mode:"lines+markers", name:s, x:MONTHS, y, line:{ color:MODE_COLOR[s], width:2, shape:"spline", smoothing:0.6 },
+          marker:{ size:8, color:MODE_COLOR[s], line:{ color:"#fff", width:2 } }, hovertemplate:`${s}: %{y}<extra></extra>` };
+      }), layout({ hovermode:"x unified", shapes:seasonShapes, annotations:seasonLabels, margin:{ t:28, r:10, b:40, l:44 },
+        xaxis:{ fixedrange:true, linecolor:C.line, showgrid:false }, yaxis:{ gridcolor:C.grid, zeroline:false, rangemode:"tozero", fixedrange:true, title:{ text:"Crashes", font:{ size:11 } } } }), CONFIG);
+
+      // 2.6 fatal and serious by month
+      const fm = reorder(d.fs_by_month.counts);
+      Plotly.newPlot("c-fsmonth", [{ type:"scatter", mode:"lines+markers+text", name:"Fatal and serious injury crashes", x:MONTHS, y:fm,
+        text:fm, textposition:"top center", textfont:{ size:11, color:C.ink }, line:{ color:C.red, width:2, shape:"spline", smoothing:0.6 },
+        marker:{ size:8, color:C.red, line:{ color:"#fff", width:2 } }, hovertemplate:"%{y} fatal and serious injury crashes<extra></extra>" }],
+        layout({ hovermode:"x unified", showlegend:false, shapes:seasonShapes, annotations:seasonLabels, margin:{ t:28, r:10, b:40, l:44 },
+          xaxis:{ fixedrange:true, linecolor:C.line, showgrid:false }, yaxis:{ gridcolor:C.grid, zeroline:false, rangemode:"tozero", fixedrange:true, title:{ text:"Crashes", font:{ size:11 } } } }), CONFIG);
+
+      // 2.3 crash types (percent of each severity group)
+      const ct = d.crash_types;
+      const ord = ct.types.map((t, i) => i).filter(i => ct.types[i] !== "Other or unknown")
+                  .sort((a, b) => ct.injury[b] - ct.injury[a]);
+      const tLabels = ord.map(i => ct.types[i]);
+      Plotly.newPlot("c-type", [
+        { type:"bar", orientation:"h", name:"All injury crashes", y:tLabels, x:ord.map(i => pct(ct.injury[i], ct.n_injury)), customdata:ord.map(i => ct.injury[i]),
+          marker:{ color:C.blue }, hovertemplate:"All injury: %{x}% (%{customdata})<extra></extra>" },
+        { type:"bar", orientation:"h", name:"Fatal and serious", y:tLabels, x:ord.map(i => pct(ct.fatal_serious[i], ct.n_fatal_serious)), customdata:ord.map(i => ct.fatal_serious[i]),
+          marker:{ color:C.red }, hovertemplate:"Fatal and serious: %{x}% (%{customdata})<extra></extra>" }
+      ], layout({ barmode:"group", bargap:0.25, bargroupgap:0.1, hovermode:"y unified", margin:{ t:10, r:10, b:60, l:200 },
+        xaxis:{ ticksuffix:"%", gridcolor:C.grid, fixedrange:true }, yaxis:{ autorange:"reversed", fixedrange:true, automargin:true }, legend:{ orientation:"h", y:-0.2, x:0, font:{ size:11 } } }), CONFIG);
+
+      // 2.3 primary crash factors
+      const cf = d.crash_factors;
+      const fo = cf.factors.map((f, i) => i).sort((a, b) => cf.counts[b] - cf.counts[a]);
+      const fv = fo.map(i => pct(cf.counts[i], cf.n_fatal_serious));
+      Plotly.newPlot("c-factor", [{ type:"bar", orientation:"h", y:fo.map(i => cf.factors[i]), x:fv, customdata:fo.map(i => cf.counts[i]),
+        marker:{ color:C.red }, text:fv.map(v => v + "%"), textposition:"outside", textfont:{ color:C.ink, size:11 }, cliponaxis:false,
+        hovertemplate:"%{customdata} crashes (%{x}%)<extra></extra>" }],
+        layout({ showlegend:false, hovermode:"y unified", margin:{ t:10, r:40, b:40, l:130 },
+          xaxis:{ ticksuffix:"%", gridcolor:C.grid, fixedrange:true, rangemode:"tozero" }, yaxis:{ autorange:"reversed", fixedrange:true } }), CONFIG);
+
+      document.getElementById("chart-source").textContent += " Charts update automatically when the crash layer is updated.";
+    }
+
+    // ---------- BLOCK crash data: live from TRPA's crash layer, summarized in the browser ----------
+    // Rules for the Chapter 2 charts. Edit here; the charts pick up layer updates on their own.
+    const CRASH = {
+      layer: "https://maps.trpa.org/server/rest/services/LTInfo_Monitoring/MapServer/108",
+      // Jurisdiction is decided by location, the same way as the Crash Data Dashboard
+      boundaries: "https://maps.trpa.org/server/rest/services/Boundaries/FeatureServer/10",
+      boundaryField: "JURISDICTION",
+      // Dropdown order and labels; boundaries not listed here (Alpine has no crashes) are left out
+      jurisdictionLabels: [["City of South Lake Tahoe","City of South Lake Tahoe"],["El Dorado","El Dorado County"],["Douglas","Douglas County"],
+        ["Washoe","Washoe County"],["Placer","Placer County"],["Carson City","Carson City"]],
+      windowYears: 10,  // most recent N years in the layer
+      severity: { fatal:["Fatal"], serious:["Severe injury"], other:["Other visible injury","Complaint of pain"] },
+      modeOrder: ["Vehicle only","Motorcycle","Pedestrian","Bicycle"],
+      modeRules: [["Pedestrian","Pedestrian"],["Bicycle","Bicycle"],["Motorcycle","Motorcycle"]],  // first match wins
+      lighting: { "Daylight":["Daylight"], "Dark, street lights":["Dark - Street Lights"], "Dark, no street lights":["Dark - No Street Lights"], "Dusk or dawn":["Dusk - Dawn"], "Unknown":["Unknown"] },
+      crashTypes: { "Angle":["Angle","Angle-broadside"], "Rear-end":["Rear-end"], "Hit object (CA only)":["Hit object"], "Non-collision (NV only)":["Non-collision"],
+        "Head-on":["Head-on"], "Sideswipe":["Sideswipe","Sideswipe - Overtaking","Sideswipe - Meeting"], "Overturned (CA only)":["Overturned"], "Vehicle and pedestrian (CA only)":["Vehicle/pedestrian"] },
+      factors: { "Impaired operating":{ re:/INFLUENCE|DRINKING|DRUG|IMPAIR|ALCOHOL/ }, "Speed-related":{ re:/SPEED|TOO FAST/ }, "Right of way":{ re:/RIGHT OF WAY/ },
+        "Improper turning":{ re:/IMPROPER TURN/ }, "Lane departure":{ re:/RAN OFF ROAD|PROPER LANE|LEFT OF CENTER|WRONG SIDE|OVERTURN|OVER-CORRECT/, types:["Overturned"] } },
+    };
+
+    async function crashQuery(params, url = CRASH.layer){
+      const r = await fetch(url + "/query?" + new URLSearchParams(Object.assign({ f:"json" }, params)));
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json(); if (j.error) throw new Error(j.error.message || "query error");
+      return j;
+    }
+
+    // Ray-casting point-in-polygon over all rings (holes handled by the even-odd rule)
+    function inRings(x, y, rings){
+      let inside = false;
+      for (const ring of rings) for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i], [xj, yj] = ring[j];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    }
+    async function jurisdictionShapes(){
+      const j = await crashQuery({ where:"1=1", outFields:CRASH.boundaryField, returnGeometry:"true", outSR:"26910" }, CRASH.boundaries);
+      return j.features.map(f => { const xs = f.geometry.rings.flat();
+        return { name:f.attributes[CRASH.boundaryField], rings:f.geometry.rings,
+          box:[Math.min(...xs.map(p => p[0])), Math.min(...xs.map(p => p[1])), Math.max(...xs.map(p => p[0])), Math.max(...xs.map(p => p[1]))] }; });
+    }
+
+    async function liveSummary(){
+      const S = CRASH.severity, injurySev = [...S.fatal, ...S.serious, ...S.other];
+      const st = await crashQuery({ where:"1=1", outStatistics: JSON.stringify([{ statisticType:"max", onStatisticField:"Year", outStatisticFieldName:"y1" }]) });
+      const a = st.features[0].attributes, y1 = a.y1 ?? a.Y1, y0 = y1 - CRASH.windowYears + 1;
+      const where = `Year >= ${y0} AND Year <= ${y1} AND Crash_Severity IN (${injurySev.map(v => `'${v}'`).join(",")})`;
+      const fields = "OBJECTID,Year,Date,Crash_Severity,Crash_Type,Violation,Weather_1,Lighting,All_Involved,Num_Killed";
+      const shapesP = jurisdictionShapes();
+      let rows = [], offset = 0;
+      for (;;) {
+        const j = await crashQuery({ where, outFields:fields, returnGeometry:"true", outSR:"26910", orderByFields:"OBJECTID", resultOffset:offset, resultRecordCount:2000 });
+        rows.push(...j.features.map(f => Object.assign({ _x:f.geometry && f.geometry.x, _y:f.geometry && f.geometry.y }, f.attributes)));
+        if (!j.exceededTransferLimit && j.features.length < 2000) break;
+        offset += 2000;
+      }
+      const shapes = await shapesP, labelOf = Object.fromEntries(CRASH.jurisdictionLabels);
+      const lightOf = {}; Object.entries(CRASH.lighting).forEach(([k, vs]) => vs.forEach(v => lightOf[v] = k));
+      const typeOf = {}; Object.entries(CRASH.crashTypes).forEach(([k, vs]) => vs.forEach(v => typeOf[v] = k));
+      const inj = rows.map(r => {
+        const x = { year:r.Year, fatal:S.fatal.includes(r.Crash_Severity),
+          month: r.Date == null ? null : new Date(r.Date).getUTCMonth() + 1,  // the layer stores midnight Pacific (08:00 UTC), so the UTC month is the crash month
+          light: lightOf[r.Lighting] || "Unknown", ctype: typeOf[r.Crash_Type] || "Other or unknown", rawType:r.Crash_Type,
+          viol:String(r.Violation || "").toUpperCase(), clear:r.Weather_1 === "Clear", killed:+r.Num_Killed || 0 };
+        x.fs = x.fatal || S.serious.includes(r.Crash_Severity);
+        x.mode = (CRASH.modeRules.find(([, tok]) => String(r.All_Involved || "").includes(tok)) || ["Vehicle only"])[0];
+        const hit = r._x == null ? null : shapes.find(sh => r._x >= sh.box[0] && r._x <= sh.box[2] && r._y >= sh.box[1] && r._y <= sh.box[3] && inRings(r._x, r._y, sh.rings));
+        x.juris = hit ? (labelOf[hit.name] || "") : "";
+        return x;
+      });
+      const years = Array.from({ length: CRASH.windowYears }, (_, i) => y0 + i), months = [1,2,3,4,5,6,7,8,9,10,11,12];
+      const count = (arr, key, order) => order.map(k => arr.filter(r => r[key] === k).length);
+      const yearCounts = sub => ({ fatal: years.map(y => sub.filter(r => r.year === y && r.fatal).length),
+                                   serious: years.map(y => sub.filter(r => r.year === y && r.fs && !r.fatal).length) });
+      const modeGroups = sub => { const g = x => ({ n:x.length, counts:count(x, "mode", CRASH.modeOrder) });
+        return { "All injury crashes":g(sub), "Fatal and serious crashes":g(sub.filter(r => r.fs)), "Fatal crashes":g(sub.filter(r => r.fatal)) }; };
+      const lightOrder = Object.keys(CRASH.lighting);
+      const vm = r => r.mode === "Vehicle only" || r.mode === "Motorcycle";
+      const lightingModes = sub => { const f = sub.filter(r => r.fs);
+        return { "Vehicle or motorcycle only":count(f.filter(vm), "light", lightOrder), "Bicycle involved":count(f.filter(r => r.mode === "Bicycle"), "light", lightOrder),
+                 "Pedestrian involved":count(f.filter(r => r.mode === "Pedestrian"), "light", lightOrder) }; };
+      const fs = inj.filter(r => r.fs), labels = CRASH.jurisdictionLabels.map(j => j[1]);
+      const per = fn => Object.fromEntries(labels.map(k => [k, fn(inj.filter(r => r.juris === k))]));
+      const typeOrder = [...Object.keys(CRASH.crashTypes), "Other or unknown"];
+      const factorNames = Object.keys(CRASH.factors);
+      return {
+        meta: { years:[y0, y1], injury_crashes:inj.length, fatal_serious_crashes:fs.length, fatal_crashes:inj.filter(r => r.fatal).length,
+                people_killed: inj.reduce((t, r) => t + r.killed, 0) },
+        by_year: Object.assign({ years, injury: years.map(y => inj.filter(r => r.year === y).length) }, yearCounts(inj)),
+        by_year_jurisdiction: per(yearCounts),
+        by_mode: { modes:CRASH.modeOrder, groups:modeGroups(inj) }, by_mode_jurisdiction: per(modeGroups),
+        by_month_mode: { months, series: { "Vehicle or motorcycle only":count(inj.filter(vm), "month", months),
+          "Pedestrian involved":count(inj.filter(r => r.mode === "Pedestrian"), "month", months), "Bicycle involved":count(inj.filter(r => r.mode === "Bicycle"), "month", months) } },
+        fs_by_month: { months, counts:count(fs, "month", months) },
+        lighting: { groups:lightOrder, modes:lightingModes(inj) }, lighting_jurisdiction: per(lightingModes),
+        crash_types: { types:typeOrder, injury:count(inj, "ctype", typeOrder), fatal_serious:count(fs, "ctype", typeOrder), n_injury:inj.length, n_fatal_serious:fs.length },
+        crash_factors: { factors:factorNames, n_fatal_serious:fs.length,
+          counts: factorNames.map(k => { const f = CRASH.factors[k]; return fs.filter(r => f.re.test(r.viol) || (f.types || []).includes(r.rawType)).length; }) },
+        weather_clear: { injury: +(inj.filter(r => r.clear).length / inj.length).toFixed(3), fatal_serious: +(fs.filter(r => r.clear).length / fs.length).toFixed(3) }
+      };
+    }
+
+    liveSummary().then(d => { window.__vzSummary = d; draw(d); })
+      .catch(err => { console.error("[crash-charts]", err); document.getElementById("chart-status").style.display = "block"; });
+
+    // ---------- BLOCK crash map: the Crash Data Dashboard's web map, filtered live ----------
+    (function(){
+      // Same web map as the Crash Data Dashboard; popups, symbols, and basemap are maintained in Map Viewer
+      const WEBMAP_ID = "bc75860563b6445ab9685d881079d280";
+      const sameUrl = (lyr, target) => { const u = String(lyr.url || "") + (lyr.layerId != null && !/\/\d+$/.test(lyr.url || "") ? "/" + lyr.layerId : "");
+        return u.replace(/\/+$/, "").toLowerCase() === target.toLowerCase(); };
+      // Mode follows the charts: pedestrian first, then bicycle, then motorcycle
+      const MODE = {
+        ped: "All_Involved LIKE '%Pedestrian%'",
+        bike: "All_Involved LIKE '%Bicycle%' AND All_Involved NOT LIKE '%Pedestrian%'",
+        moto: "All_Involved LIKE '%Motorcycle%' AND All_Involved NOT LIKE '%Pedestrian%' AND All_Involved NOT LIKE '%Bicycle%'",
+        veh: "All_Involved NOT LIKE '%Pedestrian%' AND All_Involved NOT LIKE '%Bicycle%' AND All_Involved NOT LIKE '%Motorcycle%'"
+      };
+      const $ = id => document.getElementById(id);
+      const host = $("crash-map");
+      const fail = msg => { const e = $("m-error"); e.textContent = msg; e.style.display = "block"; $("m-count").textContent = "Crashes could not be loaded."; console.error("[crash-map]", msg); };
+      const addCss = href => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); };
+      const addJs = src => new Promise((ok, no) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
+
+      // Severity dropdown: summary shows colored dots and a short label; closes on outside click or Escape
+      const sev = $("m-sev");
+      function sevSummary(){
+        const on = [...sev.querySelectorAll("input")].filter(i => i.checked);
+        sev.querySelector(".dd-dots").innerHTML = on.map(i => i.nextElementSibling.outerHTML).join("");
+        sev.querySelector(".dd-text").textContent = on.length === 4 ? "All severities" : on.length === 0 ? "None selected"
+          : on.length === 1 ? on[0].parentElement.textContent.trim() : `${on.length} selected`;
+      }
+      sev.addEventListener("change", sevSummary);
+      document.addEventListener("click", e => { if (sev.open && !sev.contains(e.target)) sev.open = false; });
+      sev.addEventListener("keydown", e => { if (e.key === "Escape" && sev.open) { sev.open = false; sev.querySelector("summary").focus(); } });
+      sevSummary();
+
+      function start(){
+        addCss("https://js.arcgis.com/4.31/esri/themes/light/main.css");
+        addJs("https://js.arcgis.com/4.31/").then(() => {
+          require(["esri/WebMap","esri/views/MapView","esri/layers/FeatureLayer","esri/widgets/Home","esri/request"], (WebMap, MapView, FeatureLayer, Home, esriRequest) => {
+            // Year bounds from the crash layer itself, so new years appear with no code change
+            esriRequest(CRASH.layer + "/query", { query: { where:"1=1", outStatistics: JSON.stringify([{statisticType:"min",onStatisticField:"Year",outStatisticFieldName:"y0"},{statisticType:"max",onStatisticField:"Year",outStatisticFieldName:"y1"}]), f:"json" }, responseType:"json" })
+            .then(r => {
+              const a = r.data.features[0].attributes, y0 = a.y0 ?? a.Y0, y1 = a.y1 ?? a.Y1;
+              for (let y = y0; y <= y1; y++) { $("m-from").add(new Option(y, y)); $("m-to").add(new Option(y, y)); }
+              host.querySelectorAll("[data-map-year]").forEach(e => e.textContent = e.dataset.mapYear === "first" ? y0 : y1);
+              $("m-from").value = Math.max(y0, y1 - CRASH.windowYears + 1); $("m-to").value = y1;
+              CRASH.jurisdictionLabels.forEach(([name, label]) => $("m-juris").add(new Option(label, name)));
+              build();
+            }).catch(err => fail("The crash map could not reach TRPA's map server (maps.trpa.org). This usually means the server does not allow requests from this website. Details: " + (err && err.message || err)));
+
+            function build(){
+              const map = new WebMap({ portalItem:{ id:WEBMAP_ID } });
+              const view = new MapView({ container:"m-view", map, popup:{ dockEnabled:false },
+                timeZone:"unknown" });  // show crash dates in the layer's own time zone, as recorded
+              view.on("mouse-wheel", e => e.stopPropagation());  // let the page scroll past the map
+              if (window.matchMedia("(max-width: 560px)").matches) view.ui.remove("zoom");
+              view.ui.add(new Home({ view }), "top-left");
+
+              view.when(async () => {
+                await map.loadAll();
+                const crashes = map.allLayers.find(l => l.type === "feature" && sameUrl(l, CRASH.layer));
+                if (!crashes) return fail("The web map does not include the crash layer the charts use (" + CRASH.layer + ").");
+                const boundaries = map.allLayers.find(l => l.type === "feature" && sameUrl(l, CRASH.boundaries)) || new FeatureLayer({ url:CRASH.boundaries });
+                // The filters run in the browser, so the layer must download the fields they use
+                crashes.outFields = [...new Set([...(crashes.outFields || []), "Year", "Crash_Severity", "All_Involved"])];
+                const baseWhere = crashes.definitionExpression || "";  // keep any filter set in the web map
+                const homeView = view.viewpoint.clone();
+                const crashView = await view.whenLayerView(crashes);
+                const shapes = {};  // jurisdiction polygons, fetched once each in the map's coordinate system
+                const shapeOf = name => shapes[name] || (shapes[name] = boundaries.queryFeatures({
+                  where:`${CRASH.boundaryField} = '${name.replace(/'/g, "''")}'`, returnGeometry:true, outSpatialReference:view.spatialReference
+                }).then(fs => fs.features[0] && fs.features[0].geometry));
+
+                const where = () => {
+                  const sev = [...host.querySelectorAll("#m-sev input:checked")].map(i => `'${i.value}'`);
+                  const w = [`Year >= ${+$("m-from").value} AND Year <= ${+$("m-to").value}`,
+                             sev.length ? `Crash_Severity IN (${sev.join(",")})` : "1 = 0"];
+                  if ($("m-mode").value) w.push(`(${MODE[$("m-mode").value]})`);
+                  return w.join(" AND ");
+                };
+                let seq = 0, lastJuris = null;
+                const apply = async () => {
+                  if (+$("m-from").value > +$("m-to").value) $("m-to").value = $("m-from").value;
+                  const me = ++seq, name = $("m-juris").value, w = where();
+                  $("m-count").textContent = "Counting crashes\u2026";
+                  try {
+                    const geometry = name ? await shapeOf(name) : null;
+                    if (me !== seq) return;
+                    // Jurisdiction by location, like the dashboard: crashes inside the selected boundary
+                    crashView.filter = geometry ? { where:w, geometry, spatialRelationship:"intersects" } : { where:w };
+                    if (name !== lastJuris) { lastJuris = name; view.goTo(geometry ? geometry.extent.clone().expand(1.15) : homeView).catch(() => {}); }
+                    const q = { where: baseWhere ? `(${baseWhere}) AND ${w}` : w };
+                    if (geometry) Object.assign(q, { geometry, spatialRelationship:"intersects" });
+                    const n = await crashes.queryFeatureCount(q);
+                    if (me === seq) $("m-count").textContent = `${n.toLocaleString("en-US")} injury crashes shown, ${$("m-from").value} to ${$("m-to").value}`;
+                  } catch (err) { if (me === seq) fail("The crash count could not be loaded. " + (err && err.message || err)); }
+                };
+                host.querySelectorAll("select, input").forEach(el => el.addEventListener("change", apply));
+                // Reset returns every filter to its default: Tahoe Region, latest 10 years, all modes, all severities
+                const defaults = { juris:$("m-juris").value, from:$("m-from").value, to:$("m-to").value, mode:$("m-mode").value };
+                const reset = $("m-reset");
+                reset.disabled = false; reset.removeAttribute("title");
+                reset.addEventListener("click", () => {
+                  $("m-juris").value = defaults.juris; $("m-from").value = defaults.from; $("m-to").value = defaults.to; $("m-mode").value = defaults.mode;
+                  host.querySelectorAll("#m-sev input").forEach(i => i.checked = true); sevSummary();
+                  apply();
+                });
+                apply();
+              }, err => fail("The crash map could not be loaded from ArcGIS Online. " + (err && err.message || err)));
+            }
+          });
+        }).catch(() => fail("The map library could not be loaded. Check your connection and reload the page."));
+      }
+      // Load the map library only when the map is about to scroll into view
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin:"400px" });
+      io.observe(host);
+    })();
+
+    // ---------- BLOCK topbar: highlight the section in view ----------
+    (function(){
+      const links = [...document.querySelectorAll("nav.sections a")];
+      const byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => a.classList.remove("on"));
+        const key = e.target.dataset.nav || e.target.id;
+        if (byId[key]) byId[key].classList.add("on");
+      }), { rootMargin: "-50% 0px -50% 0px" });
+      document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+    })();
+  </script>
+</body>
+</html>
