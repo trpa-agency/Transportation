@@ -136,7 +136,6 @@
     figure.viz{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius);padding:1.2rem 1.2rem .9rem;min-width:0;}
     figure.viz.wide{grid-column:1 / -1;}
     figure.viz h3{font-size:1rem;}
-    figure.viz .fig-no{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);}
     .viz-head{display:flex;gap:.6rem 1rem;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;}
     .viz-select{display:flex;flex-direction:column;gap:.2rem;}
     .viz-select > span{font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);}
@@ -364,7 +363,6 @@
         <p class="chart-status" id="chart-status" role="status">The crash charts could not load data from TRPA's map server. Please try again later.</p>
         <div class="chart-grid">
           <figure class="viz wide">
-            <span class="fig-no">Strategy figure 2.1</span>
             <div class="viz-head">
               <h3>Fatal and serious injury crashes by year</h3>
               <label class="viz-select"><span>Jurisdiction</span>
@@ -375,7 +373,6 @@
             <figcaption>Totals above each bar. El Dorado County excludes the City of South Lake Tahoe.</figcaption>
           </figure>
           <figure class="viz">
-            <span class="fig-no">Strategy figure 2.4</span>
             <div class="viz-head">
               <h3>Percent of crashes by mode and severity</h3>
               <label class="viz-select"><span>Jurisdiction</span>
@@ -386,7 +383,6 @@
             <figcaption>Mode is the most vulnerable party involved: pedestrian, then bicycle, then motorcycle. Percentages from small counts (n) can swing widely.</figcaption>
           </figure>
           <figure class="viz">
-            <span class="fig-no">Strategy figure 2.7</span>
             <div class="viz-head">
               <h3>Fatal and serious injury crashes by lighting</h3>
               <label class="viz-select"><span>Jurisdiction</span>
@@ -397,25 +393,21 @@
             <figcaption>Share of each mode's fatal and serious injury crashes. Percentages from small counts (n) can swing widely.</figcaption>
           </figure>
           <figure class="viz wide">
-            <span class="fig-no">Strategy figure 2.5</span>
             <h3>Injury crashes by month and mode</h3>
             <div class="plot" id="c-month" role="img" aria-label="Line chart of injury crashes by month for vehicle or motorcycle only, pedestrian, and bicycle crashes"></div>
             <figcaption>Months run December to November so each season stays together. Total crashes for the 10 years.</figcaption>
           </figure>
           <figure class="viz wide">
-            <span class="fig-no">Strategy figure 2.6</span>
             <h3>Fatal and serious injury crashes by month</h3>
             <div class="plot" id="c-fsmonth" role="img" aria-label="Line chart of fatal and serious injury crashes by month"></div>
             <figcaption>All modes. Total crashes for the 10 years.</figcaption>
           </figure>
           <figure class="viz">
-            <span class="fig-no">Strategy section 2.3</span>
             <h3>Crash types</h3>
             <div class="plot" id="c-type" role="img" aria-label="Bar chart of crash types as a percent of injury crashes and of fatal and serious injury crashes"></div>
             <figcaption>Hit object, overturned, and vehicle and pedestrian are California categories. Non-collision is a Nevada category.</figcaption>
           </figure>
           <figure class="viz">
-            <span class="fig-no">Strategy section 2.3</span>
             <h3>Primary crash factors in fatal and serious injury crashes</h3>
             <div class="plot" id="c-factor" role="img" aria-label="Bar chart of the five primary crash factors as a percent of fatal and serious injury crashes"></div>
             <figcaption>From the violation recorded on each crash report. A crash can count toward more than one factor.</figcaption>
