@@ -149,9 +149,6 @@
     .chart-status{margin-top:1.5rem;padding:1rem 1.2rem;border-radius:var(--radius);background:var(--ct-red-light);color:var(--ct-red-text);display:none;}
 
     /* ---------- BLOCK crash map ---------- */
-    .crash-map{margin:1.5rem 0 1rem;}
-    .charts-intro{margin-top:2.5rem;}
-    .charts-intro p{margin:0;}
     .map-head h3{font-size:1.25rem;margin-bottom:.4rem;}
     .map-head p{margin:0 0 1rem;font-size:.98rem;}
     .map-filters{display:flex;flex-wrap:wrap;gap:.8rem 1rem;align-items:flex-end;margin-bottom:.8rem;}
@@ -172,11 +169,27 @@
     .btn-reset:hover,.btn-reset:active{background:var(--ct-blue-light);}
     .btn-reset:disabled{opacity:.5;cursor:default;}
     .btn-reset:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px;}
-    .map-count{font-size:.9rem;font-weight:600;margin-bottom:.5rem;}
+    .map-count{font-size:.95rem;font-weight:600;margin:.2rem 0 .5rem;padding:.5rem 0;border-left:4px solid transparent;}
+    .map-count.is-filtered{background:var(--ct-blue-light);border-left-color:var(--ct-blue-text);border-radius:6px;padding:.6rem .9rem;color:var(--ct-teal);}
     .map-frame{position:relative;height:min(70vh,600px);min-height:420px;border:1px solid var(--gray-border);border-radius:var(--radius);overflow:hidden;background:var(--page-bg);}
     #m-view{position:absolute;inset:0;}
     .map-error{display:none;position:absolute;inset:auto 1rem 1rem 1rem;z-index:5;background:var(--ct-red-light);color:var(--ct-red-text);border-radius:8px;padding:.8rem 1rem;font-size:.9rem;}
     .esri-view .esri-popup__main-container,.esri-view{font-family:var(--font);}
+    .overview{margin-top:1.8rem;}
+    .overview .plot{height:260px;}
+    .crash-map{margin:3rem 0 0;}
+    .filter-bar{position:sticky;top:var(--bar-h);z-index:30;background:#fff;padding:.8rem 0 .4rem;border-bottom:1px solid var(--gray-border);margin-bottom:1rem;}
+    .filter-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .5rem;}
+    .filter-tags:empty{display:none;}
+    .tag-chip{display:inline-flex;align-items:center;gap:.4rem;font:500 .82rem var(--font);color:#fff;background:var(--ct-teal);border:0;border-radius:999px;padding:.3rem .5rem .3rem .8rem;cursor:pointer;min-height:30px;}
+    .tag-chip:hover{background:var(--ct-blue-text);}
+    .tag-chip span{font-size:1rem;line-height:1;}
+    .desktop-note{font-size:.8rem;color:var(--gray-text);margin:.1rem 0 0;}
+    .dd-presets{display:flex;gap:.4rem;flex-wrap:wrap;border-top:1px solid var(--gray-border);margin-top:.3rem;padding:.5rem .3rem .2rem;}
+    .dd-presets button{font:600 .78rem var(--font);color:var(--ct-blue-text);background:#fff;border:1px solid var(--ct-blue-text);border-radius:999px;padding:.3rem .7rem;cursor:pointer;}
+    .dd-presets button:hover{background:var(--ct-blue-light);}
+    .chart-grid.linked .plot{cursor:pointer;}
+    .chart-grid.linked{margin-top:1.5rem;}
     /* ---------- BLOCK contact and footer ---------- */
     .contact-band{background:var(--page-bg);padding:2.5rem 0;border-top:1px solid var(--gray-border);}
     .contact{display:inline-block;background:#fff;border:1px solid var(--gray-border);border-left:5px solid var(--ct-blue);border-radius:8px;padding:1rem 1.3rem;font-size:.95rem;}
@@ -193,6 +206,7 @@
       nav.sections{display:none;}
       }
     @media (max-width:860px){
+      .filter-bar{position:static;}
       .band{padding:3.5rem 0;}
       .two-col,.two-col.flip,.chart-grid{grid-template-columns:1fr;}
       .two-col{gap:2rem;}
@@ -276,7 +290,14 @@
             <p>Vision Zero is an approach to traffic safety that seeks to eliminate all traffic fatalities and serious injuries. Vision Zero seeks to move away from the traditional approach to traffic safety that assumes perfect human behavior and toward a systemic approach that designs for human mistakes.</p>
             <p>The Vision Zero concept originated in Sweden in 1997. Zero roadway fatalities and serious injuries is an ambitious goal, but it is possible. Since Sweden implemented Vision Zero in the 1990s, serious injuries and deaths have fallen by half while traffic volumes have increased. The country now has one of the lowest traffic fatality rates in the world.</p>
             <p>More than 45 cities, counties, and regions in the United States have adopted Vision Zero. New York City adopted a Vision Zero plan in 2014 and has since seen a 27 percent decline in fatalities and a 44 percent decrease in pedestrian deaths (Vision Zero Network).</p>
-            <p>Vision Zero aims to improve safety for all road users, particularly our most vulnerable road users, including older adults, children, bicyclists, and pedestrians.</p>
+            <p>Vision Zero aims to improve safety for all road users, particularly our most vulnerable road users, including older adults, children, bicyclists, and pedestrians. TRPA has <a href="https://www.trpa.gov/wp-content/uploads/documents/Resolution-2024-03-Vision-Zero.pdf" target="_blank" rel="noopener">established a goal</a> of achieving zero fatalities and serious injuries on roadways in the Tahoe Basin by 2050. TRPA isn&rsquo;t alone in these efforts; City of South Lake Tahoe has a <a href="https://www.cityofslt.gov/DocumentCenter/View/23336/Vision-Zero-Action-Plan-Final-Report-with-Appendix?bidId=" target="_blank" rel="noopener">Vision Zero Action Plan</a> and a goal of eliminating all traffic fatalities and severe injuries on city streets and state routes by 2035. NDOT has a commitment of zero fatalities by 2050 and Caltrans has a commitment of zero fatalities and serious injuries by 2050.</p>
+            <p>From <span data-stat="y0">2015</span> to <span data-stat="y1">2024</span> there were approximately <span data-stat="inj">2,106</span> reported injury crashes in the Tahoe Basin. Of these crashes, <span data-stat="fatal">46</span> involved a fatality and <span data-stat="serious">242</span> resulted in serious injury. This is an average of <span data-stat="avgFatal">5</span> fatalities and <span data-stat="avgSerious">24</span> serious injuries every year.</p>
+            <!-- BLOCK overview chart (fixed 10-year trend, not tied to the filter bar) -->
+            <figure class="viz overview">
+              <h3>Fatal and serious injury crashes in the Tahoe Region, <span data-stat="years">2015 to 2024</span></h3>
+              <div class="plot" id="c-year" role="img" aria-label="Stacked bar chart of fatal and serious injury crashes by year in the Tahoe Region"></div>
+              <figcaption>Source: SWITRS and NDOT.</figcaption>
+            </figure>
           </div>
           <div class="principles">
             <h3>The Safe System approach is shaped by six principles</h3>
@@ -290,6 +311,7 @@
             </ol>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -300,7 +322,7 @@
           <div class="prose">
             <p class="kicker">How do we get to zero?</p>
             <h2>The strategy's roadmap</h2>
-            <p>The Vision Zero Strategy outlines TRPA's roadmap to Vision Zero, including:</p>
+            <p>We need to double down on our efforts to improve safety to significantly reduce the crashes on our roadways. The first step is a comprehensive, data-driven plan. The Vision Zero Strategy outlines TRPA's roadmap to Vision Zero, including:</p>
             <ul class="check">
               <li>A data-driven approach</li>
               <li>Collaboration across agencies</li>
@@ -325,97 +347,75 @@
         <div class="prose">
           <p class="kicker">Crash data</p>
           <h2>Ten years of injury crashes, <span data-stat="years">2015 to 2024</span></h2>
-        </div>
-        <!-- BLOCK crash map (live from the crash layer; also the cross-site access test) -->
-        <div class="crash-map" id="crash-map">
-          <div class="map-head prose">
-            <h3>Crash map</h3>
-            <p>This map displays the latest crash data currently available from Statewide Integrated Traffic Records System (SWITRS) and Nevada Department of Transportation (NDOT), showing reported crashes from <span data-map-year="first">2013</span> through <span data-map-year="last">2024</span>. Users can filter crashes by jurisdiction, year, mode, or crash severity, and the map will automatically update. Crash data does not include any personal information.</p>
-          </div>
-          <div class="map-filters" aria-label="Crash map filters">
-            <label class="viz-select"><span>Jurisdiction</span><select id="m-juris"><option value="">Tahoe Region</option></select></label>
-            <label class="viz-select"><span>From</span><select id="m-from"></select></label>
-            <label class="viz-select"><span>To</span><select id="m-to"></select></label>
-            <label class="viz-select"><span>Mode</span><select id="m-mode">
-              <option value="">All modes</option><option value="ped">Pedestrian</option><option value="bike">Bicycle</option><option value="moto">Motorcycle</option><option value="veh">Vehicle only</option>
-            </select></label>
-            <div class="viz-select"><span id="m-sev-label">Severity</span>
-              <details class="dd" id="m-sev">
-                <summary aria-labelledby="m-sev-label m-sev-text"><span class="dd-dots" aria-hidden="true"></span><span class="dd-text" id="m-sev-text">All severities</span></summary>
-                <div class="dd-menu" role="group" aria-labelledby="m-sev-label">
-                  <label><input type="checkbox" value="Fatal" checked /><i style="background:#d11919"></i>Fatal</label>
-                  <label><input type="checkbox" value="Severe injury" checked /><i style="background:#fa7e02"></i>Serious injury</label>
-                  <label><input type="checkbox" value="Other visible injury" checked /><i style="background:#4074cf"></i>Other visible injury</label>
-                  <label><input type="checkbox" value="Complaint of pain" checked /><i style="background:#f0f024"></i>Complaint of pain</label>
-                </div>
-              </details>
-            </div>
-          </div>
-          <div class="map-reset"><button type="button" class="btn-reset" id="m-reset" disabled title="Available once the map loads">Reset filters</button></div>
-          <p class="map-count" id="m-count" role="status" aria-live="polite">Loading crashes&hellip;</p>
-          <div class="map-frame"><div id="m-view" aria-label="Map of injury crashes in the Lake Tahoe Region"></div>
-            <p class="map-error" id="m-error" role="alert"></p></div>
-          <p class="note">Source: TRPA crash layer (SWITRS and NDOT).</p>
-        </div>
-        <div class="prose charts-intro">
           <p>These charts update the crash analysis in Chapter 2 of the strategy with the most recent 10 years of crash data. Property damage only crashes are left out because California does not report them.</p>
         </div>
         <p class="chart-status" id="chart-status" role="status">The crash charts could not load data from TRPA's map server. Please try again later.</p>
-        <div class="chart-grid">
-          <figure class="viz wide">
-            <div class="viz-head">
-              <h3>Fatal and serious injury crashes by year</h3>
-              <label class="viz-select"><span>Jurisdiction</span>
-                <select id="year-juris"><option value="">Tahoe Region</option></select>
-              </label>
+
+        <!-- BLOCK crash explorer: one filter bar drives the map and the linked charts -->
+        <div class="crash-map" id="crash-map">
+          <div class="map-head prose">
+            <h3>Explore the crash data</h3>
+            <p>This map displays the latest crash data currently available from Statewide Integrated Traffic Records System (SWITRS) and Nevada Department of Transportation (NDOT), showing reported crashes from <span data-map-year="first">2013</span> through <span data-map-year="last">2024</span>. Users can filter crashes by jurisdiction, year, mode, or crash severity, and the map and charts below will automatically update. Crash data does not include any personal information.</p>
+          </div>
+          <div class="filter-bar">
+            <div class="map-filters" aria-label="Crash filters">
+              <label class="viz-select"><span>Jurisdiction</span><select id="m-juris"><option value="">Tahoe Region</option></select></label>
+              <label class="viz-select"><span>From</span><select id="m-from"></select></label>
+              <label class="viz-select"><span>To</span><select id="m-to"></select></label>
+              <label class="viz-select"><span>Mode</span><select id="m-mode"><option value="">All modes</option></select></label>
+              <div class="viz-select"><span id="m-sev-label">Severity</span>
+                <details class="dd" id="m-sev">
+                  <summary aria-labelledby="m-sev-label m-sev-text"><span class="dd-dots" aria-hidden="true"></span><span class="dd-text" id="m-sev-text">All severities</span></summary>
+                  <div class="dd-menu" role="group" aria-labelledby="m-sev-label">
+                    <label><input type="checkbox" value="Fatal" checked /><i style="background:#d11919"></i>Fatal</label>
+                    <label><input type="checkbox" value="Severe injury" checked /><i style="background:#fa7e02"></i>Serious injury</label>
+                    <label><input type="checkbox" value="Other visible injury" checked /><i style="background:#4074cf"></i>Other visible injury</label>
+                    <label><input type="checkbox" value="Complaint of pain" checked /><i style="background:#f0f024"></i>Complaint of pain</label>
+                    <div class="dd-presets">
+                      <button type="button" data-preset="fs">Fatal and serious only</button>
+                      <button type="button" data-preset="all">All severities</button>
+                    </div>
+                  </div>
+                </details>
+              </div>
             </div>
-            <div class="plot" id="c-year" role="img" aria-label="Stacked bar chart of fatal and serious injury crashes by year"></div>
-            <figcaption>Totals above each bar. El Dorado County excludes the City of South Lake Tahoe.</figcaption>
+            <p class="map-count" id="m-count" role="status" aria-live="polite">Loading crashes&hellip;</p>
+            <div class="filter-tags" id="m-tags" aria-live="polite"></div>
+            <div class="map-reset"><button type="button" class="btn-reset" id="m-reset" disabled title="Available once the crash data loads">Reset filters</button></div>
+            <p class="desktop-note">Click a bar in any chart below to filter the map and the other charts, and point to a bar to highlight those crashes on the map. These features work best on a desktop.</p>
+          </div>
+          <div class="map-frame"><div id="m-view" aria-label="Map of injury crashes in the Lake Tahoe Region"></div>
+            <p class="map-error" id="m-error" role="alert"></p></div>
+          <p class="note">Source: TRPA crash layer (SWITRS and NDOT).</p>
+
+        <!-- BLOCK linked charts: count the crashes the filter bar selects -->
+        <div class="chart-grid linked">
+          <figure class="viz">
+            <h3>Crashes by mode</h3>
+            <div class="plot" id="c-mode" role="img" aria-label="Bar chart of crashes by mode for the current filters"></div>
+            <figcaption>Mode is the most vulnerable party involved: pedestrian, then bicycle, then motorcycle.</figcaption>
           </figure>
           <figure class="viz">
-            <div class="viz-head">
-              <h3>Percent of crashes by mode and severity</h3>
-              <label class="viz-select"><span>Jurisdiction</span>
-                <select id="mode-juris"><option value="">Tahoe Region</option></select>
-              </label>
-            </div>
-            <div class="plot" id="c-mode" role="img" aria-label="Stacked percent bar chart of crashes by mode for all injury, fatal and serious, and fatal crashes"></div>
-            <figcaption>Mode is the most vulnerable party involved: pedestrian, then bicycle, then motorcycle. Percentages from small counts (n) can swing widely.</figcaption>
-          </figure>
-          <figure class="viz">
-            <div class="viz-head">
-              <h3>Fatal and serious injury crashes by lighting</h3>
-              <label class="viz-select"><span>Jurisdiction</span>
-                <select id="light-juris"><option value="">Tahoe Region</option></select>
-              </label>
-            </div>
-            <div class="plot" id="c-light" role="img" aria-label="Stacked percent bar chart of fatal and serious injury crashes by lighting for each mode"></div>
-            <figcaption>Share of each mode's fatal and serious injury crashes. Percentages from small counts (n) can swing widely.</figcaption>
+            <h3>Crashes by lighting</h3>
+            <div class="plot" id="c-light" role="img" aria-label="Bar chart of crashes by lighting for the current filters"></div>
           </figure>
           <figure class="viz wide">
-            <h3>Injury crashes by month and mode</h3>
-            <div class="plot" id="c-month" role="img" aria-label="Line chart of injury crashes by month for vehicle or motorcycle only, pedestrian, and bicycle crashes"></div>
-            <figcaption>Months run December to November so each season stays together. Total crashes for the 10 years.</figcaption>
-          </figure>
-          <figure class="viz wide">
-            <h3>Fatal and serious injury crashes by month</h3>
-            <div class="plot" id="c-fsmonth" role="img" aria-label="Line chart of fatal and serious injury crashes by month"></div>
-            <figcaption>All modes. Total crashes for the 10 years.</figcaption>
+            <h3>Crashes by month</h3>
+            <div class="plot" id="c-month" role="img" aria-label="Bar chart of crashes by month for the current filters"></div>
           </figure>
           <figure class="viz">
             <h3>Crash types</h3>
-            <div class="plot" id="c-type" role="img" aria-label="Bar chart of crash types as a percent of injury crashes and of fatal and serious injury crashes"></div>
+            <div class="plot" id="c-type" role="img" aria-label="Bar chart of crash types for the current filters"></div>
             <figcaption>Hit object, overturned, and vehicle and pedestrian are California categories. Non-collision is a Nevada category.</figcaption>
           </figure>
           <figure class="viz">
-            <h3>Primary crash factors in fatal and serious injury crashes</h3>
-            <div class="plot" id="c-factor" role="img" aria-label="Bar chart of the five primary crash factors as a percent of fatal and serious injury crashes"></div>
+            <h3>Primary crash factors</h3>
+            <div class="plot" id="c-factor" role="img" aria-label="Bar chart of primary crash factors for the current filters"></div>
             <figcaption>From the violation recorded on each crash report. A crash can count toward more than one factor.</figcaption>
           </figure>
         </div>
-        <p class="note" id="chart-source">Source: TRPA crash data from the California Statewide Integrated Traffic Records System (SWITRS) and the Nevada Department of Transportation (NDOT).</p>
-
-
+        <p class="note" id="chart-source">Source: TRPA crash data from the California Statewide Integrated Traffic Records System (SWITRS) and the Nevada Department of Transportation (NDOT). Charts update automatically when the crash layer is updated.</p>
+        </div>
       </div>
     </section>
 
@@ -502,122 +502,7 @@
     const seasonLabels = ["Winter","Spring","Summer","Fall"].map((s, i) => ({
       xref:"x", yref:"paper", x:i * 3 + 1, y:1.02, text:s, showarrow:false, font:{ size:11, color:C.muted }, yanchor:"bottom" }));
 
-    function draw(d){
-      const [y0, y1] = d.meta.years;
-      document.querySelectorAll('[data-stat="years"]').forEach(e => e.textContent = `${y0} to ${y1}`);
-
-      const sum = a => a.reduce((t, v) => t + v, 0);
-
-      // 2.1 by year, with a jurisdiction selector (defaults to the Tahoe Region)
-      // Jurisdiction selectors: each chart has its own, defaulting to the Tahoe Region
-      const jurisSelect = (id, keys, draw) => {
-        const el = document.getElementById(id);
-        keys.forEach(k => el.add(new Option(k, k)));
-        el.addEventListener("change", () => draw(el.value));
-        draw("");
-      };
-      const juris = d.by_year_jurisdiction || {};
-      const drawYear = key => {
-        const src = key ? juris[key] : d.by_year, years = d.by_year.years;
-        const tot = years.map((_, i) => src.fatal[i] + src.serious[i]);
-        Plotly.react("c-year", [
-          { type:"bar", name:"Serious injury", x:years, y:src.serious, marker:{ color:soften(SEV.serious), line:{ color:"#fff", width:2 } },
-            text:src.serious.map(v => v >= 3 ? v : ""), textposition:"inside", insidetextanchor:"middle", textangle:0, textfont:{ color:C.ink }, hovertemplate:"%{y} serious injury<extra></extra>" },
-          { type:"bar", name:"Fatal", x:years, y:src.fatal, marker:{ color:soften(SEV.fatal), line:{ color:"#fff", width:2 } },
-            text:src.fatal.map(v => v >= 4 ? v : ""), textposition:"inside", insidetextanchor:"middle", textangle:0, textfont:{ color:"#fff" }, hovertemplate:"%{y} fatal<extra></extra>" }
-        ], layout({ barmode:"stack", hovermode:"x unified", legend:{ orientation:"h", y:-0.18, x:0, traceorder:"reversed", font:{ size:11 } },
-          xaxis:{ dtick:1, fixedrange:true, linecolor:C.line },
-          yaxis:{ gridcolor:C.grid, zeroline:false, fixedrange:true, rangemode:"tozero", range:[0, Math.max(4, ...tot) * 1.15], title:{ text:"Crashes", font:{ size:11 } } },
-          annotations: years.map((x, i) => ({ x, y:tot[i], text:`<b>${tot[i]}</b>`, showarrow:false, yanchor:"bottom", font:{ size:12, color:C.ink } })) }), CONFIG);
-        document.getElementById("c-year").setAttribute("aria-label", `Stacked bar chart of fatal and serious injury crashes by year, ${key || "Tahoe Region"}`);
-      };
-      jurisSelect("year-juris", Object.keys(juris), drawYear);
-
-      // 2.4 by mode and severity (percent), by jurisdiction
-      const modes = d.by_mode.modes, nLabel = n => `n = ${n.toLocaleString("en-US")}`;
-      const drawMode = key => {
-        const G = key ? d.by_mode_jurisdiction[key] : d.by_mode.groups, groups = Object.keys(G);
-        const xl = groups.map(g => `${g.replace(" crashes","")}<br><span style="font-size:10px">${nLabel(G[g].n)}</span>`);
-        Plotly.react("c-mode", modes.map((m, mi) => {
-          const vals = groups.map(g => pct(G[g].counts[mi], G[g].n));
-          return { type:"bar", name:m, x:xl, y:vals, customdata:groups.map(g => G[g].counts[mi]),
-            marker:{ color:MODE_COLOR[m], line:{ color:"#fff", width:2 } },
-            text:vals.map(v => v >= 8 ? v + "%" : ""), textposition:"inside", insidetextanchor:"middle", textangle:0,
-            textfont:{ color: m === "Bicycle" ? C.ink : "#fff", size:11 },
-            hovertemplate:`${m}: %{y}% (%{customdata} crashes)<extra></extra>` };
-        }), layout({ barmode:"stack", hovermode:"x unified", margin:{ t:10, r:10, b:58, l:44 },
-          yaxis:{ ticksuffix:"%", range:[0,100], gridcolor:C.grid, fixedrange:true }, xaxis:{ fixedrange:true, linecolor:C.line },
-          legend:{ orientation:"h", y:-0.24, x:0, font:{ size:11 } },
-          annotations: groups.map((g, i) => G[g].n ? null : { x:xl[i], y:50, text:"No crashes", showarrow:false, font:{ size:11, color:C.muted } }).filter(Boolean) }), CONFIG);
-      };
-      jurisSelect("mode-juris", Object.keys(d.by_mode_jurisdiction || {}), drawMode);
-
-      // 2.7 lighting by mode (percent, horizontal), by jurisdiction
-      const lg = d.lighting;
-      const drawLight = key => {
-        const M = key ? d.lighting_jurisdiction[key] : lg.modes, lmodes = Object.keys(M);
-        const yl = lmodes.map(m => `${m.replace(" involved","").replace("Vehicle or motorcycle only","Vehicle or motorcycle")}<br><span style="font-size:10px">${nLabel(sum(M[m]))}</span>`);
-        Plotly.react("c-light", lg.groups.map((g, gi) => {
-          const vals = lmodes.map(m => pct(M[m][gi], sum(M[m])));
-          return { type:"bar", orientation:"h", name:g, y:yl, x:vals,
-            customdata:lmodes.map(m => M[m][gi]), marker:{ color:LIGHT_COLOR[g], line:{ color:"#fff", width:2 } },
-            text:vals.map(v => v >= 8 ? v + "%" : ""), textposition:"inside", insidetextanchor:"middle", textangle:0,
-            textfont:{ color: (g === "Daylight" || g === "Unknown") ? C.ink : "#fff", size:11 },
-            hovertemplate:`${g}: %{x}% (%{customdata} crashes)<extra></extra>` };
-        }), layout({ barmode:"stack", hovermode:"y unified", margin:{ t:10, r:10, b:60, l:140 },
-          xaxis:{ ticksuffix:"%", range:[0,100], gridcolor:C.grid, fixedrange:true }, yaxis:{ autorange:"reversed", fixedrange:true },
-          legend:{ orientation:"h", y:-0.22, x:0, font:{ size:11 } },
-          annotations: lmodes.map((m, i) => sum(M[m]) ? null : { y:yl[i], x:50, text:"No crashes", showarrow:false, font:{ size:11, color:C.muted } }).filter(Boolean) }), CONFIG);
-      };
-      jurisSelect("light-juris", Object.keys(d.lighting_jurisdiction || {}), drawLight);
-
-      // 2.5 injury crashes by month and mode
-      const mm = d.by_month_mode;
-      const reorder = arr => MONTH_IDX.map(m => arr[mm.months.indexOf(m)]);
-      const series = Object.keys(mm.series);
-      Plotly.newPlot("c-month", series.map(s => {
-        const y = reorder(mm.series[s]);
-        return { type:"scatter", mode:"lines+markers", name:s, x:MONTHS, y, line:{ color:MODE_COLOR[s], width:2, shape:"spline", smoothing:0.6 },
-          marker:{ size:8, color:MODE_COLOR[s], line:{ color:"#fff", width:2 } }, hovertemplate:`${s}: %{y}<extra></extra>` };
-      }), layout({ hovermode:"x unified", shapes:seasonShapes, annotations:seasonLabels, margin:{ t:28, r:10, b:40, l:44 },
-        xaxis:{ fixedrange:true, linecolor:C.line, showgrid:false }, yaxis:{ gridcolor:C.grid, zeroline:false, rangemode:"tozero", fixedrange:true, title:{ text:"Crashes", font:{ size:11 } } } }), CONFIG);
-
-      // 2.6 fatal and serious by month
-      const fm = reorder(d.fs_by_month.counts);
-      Plotly.newPlot("c-fsmonth", [{ type:"scatter", mode:"lines+markers+text", name:"Fatal and serious injury crashes", x:MONTHS, y:fm,
-        text:fm, textposition:"top center", textfont:{ size:11, color:C.ink }, line:{ color:C.red, width:2, shape:"spline", smoothing:0.6 },
-        marker:{ size:8, color:C.red, line:{ color:"#fff", width:2 } }, hovertemplate:"%{y} fatal and serious injury crashes<extra></extra>" }],
-        layout({ hovermode:"x unified", showlegend:false, shapes:seasonShapes, annotations:seasonLabels, margin:{ t:28, r:10, b:40, l:44 },
-          xaxis:{ fixedrange:true, linecolor:C.line, showgrid:false }, yaxis:{ gridcolor:C.grid, zeroline:false, rangemode:"tozero", fixedrange:true, title:{ text:"Crashes", font:{ size:11 } } } }), CONFIG);
-
-      // 2.3 crash types (percent of each severity group)
-      const ct = d.crash_types;
-      const ord = ct.types.map((t, i) => i).filter(i => ct.types[i] !== "Other or unknown")
-                  .sort((a, b) => ct.injury[b] - ct.injury[a]);
-      const tLabels = ord.map(i => ct.types[i]);
-      Plotly.newPlot("c-type", [
-        { type:"bar", orientation:"h", name:"All injury crashes", y:tLabels, x:ord.map(i => pct(ct.injury[i], ct.n_injury)), customdata:ord.map(i => ct.injury[i]),
-          marker:{ color:C.blue }, hovertemplate:"All injury: %{x}% (%{customdata})<extra></extra>" },
-        { type:"bar", orientation:"h", name:"Fatal and serious", y:tLabels, x:ord.map(i => pct(ct.fatal_serious[i], ct.n_fatal_serious)), customdata:ord.map(i => ct.fatal_serious[i]),
-          marker:{ color:C.red }, hovertemplate:"Fatal and serious: %{x}% (%{customdata})<extra></extra>" }
-      ], layout({ barmode:"group", bargap:0.25, bargroupgap:0.1, hovermode:"y unified", margin:{ t:10, r:10, b:60, l:200 },
-        xaxis:{ ticksuffix:"%", gridcolor:C.grid, fixedrange:true }, yaxis:{ autorange:"reversed", fixedrange:true, automargin:true }, legend:{ orientation:"h", y:-0.2, x:0, font:{ size:11 } } }), CONFIG);
-
-      // 2.3 primary crash factors
-      const cf = d.crash_factors;
-      const fo = cf.factors.map((f, i) => i).sort((a, b) => cf.counts[b] - cf.counts[a]);
-      const fv = fo.map(i => pct(cf.counts[i], cf.n_fatal_serious));
-      Plotly.newPlot("c-factor", [{ type:"bar", orientation:"h", y:fo.map(i => cf.factors[i]), x:fv, customdata:fo.map(i => cf.counts[i]),
-        marker:{ color:C.red }, text:fv.map(v => v + "%"), textposition:"outside", textfont:{ color:C.ink, size:11 }, cliponaxis:false,
-        hovertemplate:"%{customdata} crashes (%{x}%)<extra></extra>" }],
-        layout({ showlegend:false, hovermode:"y unified", margin:{ t:10, r:40, b:40, l:130 },
-          xaxis:{ ticksuffix:"%", gridcolor:C.grid, fixedrange:true, rangemode:"tozero" }, yaxis:{ autorange:"reversed", fixedrange:true } }), CONFIG);
-
-      document.getElementById("chart-source").textContent += " Charts update automatically when the crash layer is updated.";
-    }
-
-    // ---------- BLOCK crash data: live from TRPA's crash layer, summarized in the browser ----------
-    // Rules for the Chapter 2 charts. Edit here; the charts pick up layer updates on their own.
+    // ---------- BLOCK crash data: injury crash records from TRPA's crash layer, kept in the page ----------
     const CRASH = {
       layer: "https://maps.trpa.org/server/rest/services/LTInfo_Monitoring/MapServer/108",
       // Jurisdiction is decided by location, the same way as the Crash Data Dashboard
@@ -660,12 +545,14 @@
           box:[Math.min(...xs.map(p => p[0])), Math.min(...xs.map(p => p[1])), Math.max(...xs.map(p => p[0])), Math.max(...xs.map(p => p[1]))] }; });
     }
 
-    async function liveSummary(){
-      const S = CRASH.severity, injurySev = [...S.fatal, ...S.serious, ...S.other];
-      const st = await crashQuery({ where:"1=1", outStatistics: JSON.stringify([{ statisticType:"max", onStatisticField:"Year", outStatisticFieldName:"y1" }]) });
-      const a = st.features[0].attributes, y1 = a.y1 ?? a.Y1, y0 = y1 - CRASH.windowYears + 1;
-      const where = `Year >= ${y0} AND Year <= ${y1} AND Crash_Severity IN (${injurySev.map(v => `'${v}'`).join(",")})`;
-      const fields = "OBJECTID,Year,Date,Crash_Severity,Crash_Type,Violation,Weather_1,Lighting,All_Involved,Num_Killed";
+    const S = CRASH.severity, INJURY_SEV = [...S.fatal, ...S.serious, ...S.other];
+    const FACTOR_NAMES = Object.keys(CRASH.factors), TYPE_ORDER = [...Object.keys(CRASH.crashTypes), "Other or unknown"];
+    const LIGHT_ORDER = Object.keys(CRASH.lighting), MODE_ORDER = CRASH.modeOrder;
+
+    // Loads every injury crash once (all years), tags each with its jurisdiction by location and its chart groups
+    async function loadRecords(){
+      const where = `Crash_Severity IN (${INJURY_SEV.map(v => `'${v}'`).join(",")})`;
+      const fields = "OBJECTID,Year,Date,Crash_Severity,Crash_Type,Violation,Lighting,All_Involved";
       const shapesP = jurisdictionShapes();
       let rows = [], offset = 0;
       for (;;) {
@@ -677,159 +564,279 @@
       const shapes = await shapesP, labelOf = Object.fromEntries(CRASH.jurisdictionLabels);
       const lightOf = {}; Object.entries(CRASH.lighting).forEach(([k, vs]) => vs.forEach(v => lightOf[v] = k));
       const typeOf = {}; Object.entries(CRASH.crashTypes).forEach(([k, vs]) => vs.forEach(v => typeOf[v] = k));
-      const inj = rows.map(r => {
-        const x = { year:r.Year, fatal:S.fatal.includes(r.Crash_Severity),
-          month: r.Date == null ? null : new Date(r.Date).getUTCMonth() + 1,  // the layer stores midnight Pacific (08:00 UTC), so the UTC month is the crash month
-          light: lightOf[r.Lighting] || "Unknown", ctype: typeOf[r.Crash_Type] || "Other or unknown", rawType:r.Crash_Type,
-          viol:String(r.Violation || "").toUpperCase(), clear:r.Weather_1 === "Clear", killed:+r.Num_Killed || 0 };
-        x.fs = x.fatal || S.serious.includes(r.Crash_Severity);
-        x.mode = (CRASH.modeRules.find(([, tok]) => String(r.All_Involved || "").includes(tok)) || ["Vehicle only"])[0];
+      return rows.map(r => {
+        const viol = String(r.Violation || "").toUpperCase();
         const hit = r._x == null ? null : shapes.find(sh => r._x >= sh.box[0] && r._x <= sh.box[2] && r._y >= sh.box[1] && r._y <= sh.box[3] && inRings(r._x, r._y, sh.rings));
-        x.juris = hit ? (labelOf[hit.name] || "") : "";
-        return x;
+        const fatal = S.fatal.includes(r.Crash_Severity);
+        return { id:r.OBJECTID, year:r.Year, sev:r.Crash_Severity, fatal, fs: fatal || S.serious.includes(r.Crash_Severity),
+          month: r.Date == null ? null : new Date(r.Date).getUTCMonth() + 1,  // the layer stores midnight Pacific (08:00 UTC), so the UTC month is the crash month
+          mode: (CRASH.modeRules.find(([, tok]) => String(r.All_Involved || "").includes(tok)) || ["Vehicle only"])[0],
+          light: lightOf[r.Lighting] || "Unknown", ctype: typeOf[r.Crash_Type] || "Other or unknown",
+          factors: FACTOR_NAMES.filter(k => CRASH.factors[k].re.test(viol) || (CRASH.factors[k].types || []).includes(r.Crash_Type)),
+          juris: hit ? (labelOf[hit.name] || "") : "" };
       });
-      const years = Array.from({ length: CRASH.windowYears }, (_, i) => y0 + i), months = [1,2,3,4,5,6,7,8,9,10,11,12];
-      const count = (arr, key, order) => order.map(k => arr.filter(r => r[key] === k).length);
-      const yearCounts = sub => ({ fatal: years.map(y => sub.filter(r => r.year === y && r.fatal).length),
-                                   serious: years.map(y => sub.filter(r => r.year === y && r.fs && !r.fatal).length) });
-      const modeGroups = sub => { const g = x => ({ n:x.length, counts:count(x, "mode", CRASH.modeOrder) });
-        return { "All injury crashes":g(sub), "Fatal and serious crashes":g(sub.filter(r => r.fs)), "Fatal crashes":g(sub.filter(r => r.fatal)) }; };
-      const lightOrder = Object.keys(CRASH.lighting);
-      const vm = r => r.mode === "Vehicle only" || r.mode === "Motorcycle";
-      const lightingModes = sub => { const f = sub.filter(r => r.fs);
-        return { "Vehicle or motorcycle only":count(f.filter(vm), "light", lightOrder), "Bicycle involved":count(f.filter(r => r.mode === "Bicycle"), "light", lightOrder),
-                 "Pedestrian involved":count(f.filter(r => r.mode === "Pedestrian"), "light", lightOrder) }; };
-      const fs = inj.filter(r => r.fs), labels = CRASH.jurisdictionLabels.map(j => j[1]);
-      const per = fn => Object.fromEntries(labels.map(k => [k, fn(inj.filter(r => r.juris === k))]));
-      const typeOrder = [...Object.keys(CRASH.crashTypes), "Other or unknown"];
-      const factorNames = Object.keys(CRASH.factors);
-      return {
-        meta: { years:[y0, y1], injury_crashes:inj.length, fatal_serious_crashes:fs.length, fatal_crashes:inj.filter(r => r.fatal).length,
-                people_killed: inj.reduce((t, r) => t + r.killed, 0) },
-        by_year: Object.assign({ years, injury: years.map(y => inj.filter(r => r.year === y).length) }, yearCounts(inj)),
-        by_year_jurisdiction: per(yearCounts),
-        by_mode: { modes:CRASH.modeOrder, groups:modeGroups(inj) }, by_mode_jurisdiction: per(modeGroups),
-        by_month_mode: { months, series: { "Vehicle or motorcycle only":count(inj.filter(vm), "month", months),
-          "Pedestrian involved":count(inj.filter(r => r.mode === "Pedestrian"), "month", months), "Bicycle involved":count(inj.filter(r => r.mode === "Bicycle"), "month", months) } },
-        fs_by_month: { months, counts:count(fs, "month", months) },
-        lighting: { groups:lightOrder, modes:lightingModes(inj) }, lighting_jurisdiction: per(lightingModes),
-        crash_types: { types:typeOrder, injury:count(inj, "ctype", typeOrder), fatal_serious:count(fs, "ctype", typeOrder), n_injury:inj.length, n_fatal_serious:fs.length },
-        crash_factors: { factors:factorNames, n_fatal_serious:fs.length,
-          counts: factorNames.map(k => { const f = CRASH.factors[k]; return fs.filter(r => f.re.test(r.viol) || (f.types || []).includes(r.rawType)).length; }) },
-        weather_clear: { injury: +(inj.filter(r => r.clear).length / inj.length).toFixed(3), fatal_serious: +(fs.filter(r => r.clear).length / fs.length).toFixed(3) }
-      };
     }
 
-    liveSummary().then(d => { window.__vzSummary = d; draw(d); })
-      .catch(err => { console.error("[crash-charts]", err); document.getElementById("chart-status").style.display = "block"; });
+    // ---------- BLOCK overview chart: Tahoe Region fatal and serious crashes by year (fixed 10-year window) ----------
+    function drawOverview(recs, y0, y1){
+      const years = Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i);
+      const sub = recs.filter(r => r.fs);
+      const fatal = years.map(y => sub.filter(r => r.year === y && r.fatal).length);
+      const serious = years.map(y => sub.filter(r => r.year === y && !r.fatal).length);
+      const tot = years.map((_, i) => fatal[i] + serious[i]);
+      Plotly.react("c-year", [
+        { type:"bar", name:"Serious injury", x:years, y:serious, marker:{ color:soften(SEV.serious), line:{ color:"#fff", width:2 } },
+          text:serious.map(v => v >= 3 ? v : ""), textposition:"inside", insidetextanchor:"middle", textangle:0, textfont:{ color:C.ink }, hovertemplate:"%{y} serious injury<extra></extra>" },
+        { type:"bar", name:"Fatal", x:years, y:fatal, marker:{ color:soften(SEV.fatal), line:{ color:"#fff", width:2 } },
+          text:fatal.map(v => v >= 4 ? v : ""), textposition:"inside", insidetextanchor:"middle", textangle:0, textfont:{ color:"#fff" }, hovertemplate:"%{y} fatal<extra></extra>" }
+      ], layout({ barmode:"stack", hovermode:"x unified", margin:{ t:10, r:10, b:40, l:44 }, legend:{ orientation:"h", y:-0.2, x:0, traceorder:"reversed", font:{ size:11 } },
+        xaxis:{ dtick:1, fixedrange:true, linecolor:C.line },
+        yaxis:{ gridcolor:C.grid, zeroline:false, fixedrange:true, rangemode:"tozero", range:[0, Math.max(4, ...tot) * 1.15], title:{ text:"Crashes", font:{ size:11 } } },
+        annotations: years.map((x, i) => ({ x, y:tot[i], text:`<b>${tot[i]}</b>`, showarrow:false, yanchor:"bottom", font:{ size:12, color:C.ink } })) }), CONFIG);
+    }
 
-    // ---------- BLOCK crash map: the Crash Data Dashboard's web map, filtered live ----------
+    // ---------- BLOCK crash explorer: shared filters, linked charts, map hooks ----------
+    const $ = id => document.getElementById(id);
+    const host = $("crash-map");
+    const F = { juris:"", from:0, to:0, mode:"", sev:new Set(INJURY_SEV), month:null, light:null, ctype:null, factor:null };
+    let RECS = [], DEFAULT_YEARS = [0, 0];
+    // Crash types and factors are ranked once by their Tahoe Region totals; the order stays put while filtering
+    const RANKED = { ctype:TYPE_ORDER, factor:FACTOR_NAMES };
+    function rankCategories(recs){
+      const by = (cats, test) => cats.map(c => [c, recs.filter(r => test(r, c)).length]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+      RANKED.ctype = [...by(TYPE_ORDER.filter(t => t !== "Other or unknown"), inCat.ctype), "Other or unknown"];
+      RANKED.factor = by(FACTOR_NAMES, inCat.factor);
+    }
+    // Map hooks are filled in once the web map loads; until then they do nothing
+    const mapApi = { setIds:() => {}, highlight:() => {}, clearHighlight:() => {}, zoomTo:() => {} };
+
+    // A chart ignores its own dimension, so it keeps showing every category while its selection filters everything else
+    const pass = (r, ignore) => (!F.juris || r.juris === F.juris) && r.year >= F.from && r.year <= F.to && F.sev.has(r.sev)
+      && (ignore === "mode"   || !F.mode   || r.mode === F.mode)
+      && (ignore === "month"  || F.month == null || r.month === F.month)
+      && (ignore === "light"  || !F.light  || r.light === F.light)
+      && (ignore === "ctype"  || !F.ctype  || r.ctype === F.ctype)
+      && (ignore === "factor" || !F.factor || r.factors.includes(F.factor));
+    const filtered = ignore => RECS.filter(r => pass(r, ignore));
+    const inCat = { mode:(r, v) => r.mode === v, month:(r, v) => r.month === v, light:(r, v) => r.light === v,
+                    ctype:(r, v) => r.ctype === v, factor:(r, v) => r.factors.includes(v) };
+    const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const TAG_LABEL = { mode:"Mode", month:"Month", light:"Lighting", ctype:"Crash type", factor:"Factor" };
+    const tagValue = (dim, v) => dim === "month" ? MONTH_NAMES[v - 1] : v;
+
+    // Linked charts: one series each; the selected bar stays solid and the rest fade
+    const LINKED = {
+      mode:   { el:"c-mode",   cats:() => MODE_ORDER, color:c => MODE_COLOR[c], orient:"h", left:110 },
+      light:  { el:"c-light",  cats:() => LIGHT_ORDER, color:() => C.blue, orient:"h", left:150 },
+      month:  { el:"c-month",  cats:() => MONTH_IDX, label:m => MONTHS[MONTH_IDX.indexOf(m)], color:() => C.teal, orient:"v" },
+      ctype:  { el:"c-type",   cats:() => RANKED.ctype, color:() => C.blue, orient:"h", left:200 },
+      factor: { el:"c-factor", cats:() => RANKED.factor, color:() => C.red, orient:"h", left:140 }
+    };
+    function drawLinked(dim){
+      const cfg = LINKED[dim], recs = filtered(dim), n = recs.length, sel = F[dim];
+      const cats = cfg.cats(), counts = cats.map(c => recs.filter(r => inCat[dim](r, c)).length);
+      const labels = cats.map(c => cfg.label ? cfg.label(c) : c);
+      const vals = counts.map(v => pct(v, n));
+      const colors = cats.map(c => cfg.color(c)), on = cats.map(c => sel == null || sel === "" || sel === c);
+      const text = counts.map((v, i) => `${vals[i]}% (${v.toLocaleString("en-US")})`);
+      const trace = { type:"bar", customdata:cats.map((c, i) => [c, counts[i]]), text, cliponaxis:false,
+        textposition:"outside", textfont:{ color:C.ink, size:11 },
+        marker:{ color:colors, opacity:on.map(o => o ? 1 : 0.3), line:{ color:"#fff", width:1 } },
+        hovertemplate:"%{customdata[1]:,} crashes (" + (cfg.orient === "h" ? "%{x}" : "%{y}") + "%)<extra></extra>" };
+      const max = Math.max(10, ...vals) * 1.3;
+      const axisTitle = { text:`Percent of ${n.toLocaleString("en-US")} crashes`, font:{ size:11 } };
+      const empty = n ? [] : [{ xref:"paper", yref:"paper", x:0.5, y:0.5, text:"No crashes match these filters", showarrow:false, font:{ size:12, color:C.muted } }];
+      if (cfg.orient === "h") {
+        Object.assign(trace, { orientation:"h", y:labels, x:vals });
+        Plotly.react(cfg.el, [trace], layout({ showlegend:false, hovermode:"closest", margin:{ t:10, r:80, b:46, l:cfg.left },
+          xaxis:{ ticksuffix:"%", gridcolor:C.grid, fixedrange:true, range:[0, max], title:axisTitle },
+          yaxis:{ autorange:"reversed", fixedrange:true, automargin:true }, annotations:empty }), CONFIG);
+      } else {
+        Object.assign(trace, { x:labels, y:vals });
+        Plotly.react(cfg.el, [trace], layout({ showlegend:false, hovermode:"closest", shapes:seasonShapes, annotations:seasonLabels.concat(empty),
+          margin:{ t:28, r:10, b:40, l:48 }, xaxis:{ fixedrange:true, linecolor:C.line, showgrid:false },
+          yaxis:{ ticksuffix:"%", gridcolor:C.grid, zeroline:false, fixedrange:true, range:[0, max], title:axisTitle } }), CONFIG);
+      }
+    }
+
+    function renderTags(){
+      const box = $("m-tags"); box.innerHTML = "";
+      ["month","light","ctype","factor"].forEach(dim => {  // mode shows in the Mode dropdown, so it gets no tag
+        if (F[dim] == null || F[dim] === "") return;
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "tag-chip";
+        b.setAttribute("aria-label", `Remove filter ${TAG_LABEL[dim]}: ${tagValue(dim, F[dim])}`);
+        b.innerHTML = `${TAG_LABEL[dim]}: ${tagValue(dim, F[dim])} <span aria-hidden="true">&times;</span>`;
+        b.addEventListener("click", () => { F[dim] = null; syncControls(); update(); });
+        box.appendChild(b);
+      });
+    }
+
+    function syncControls(){
+      $("m-juris").value = F.juris; $("m-from").value = F.from; $("m-to").value = F.to; $("m-mode").value = F.mode;
+      $("m-sev").querySelectorAll("input").forEach(i => i.checked = F.sev.has(i.value)); sevSummary();
+    }
+
+    // Plain-language summary of every active filter, shown in the banner under the filter bar
+    const MODE_PHRASE = { "Pedestrian":"involving a pedestrian", "Bicycle":"involving a bicyclist", "Motorcycle":"involving a motorcyclist", "Vehicle only":"involving only motor vehicles" };
+    const LIGHT_PHRASE = { "Daylight":"in daylight", "Dark, street lights":"in the dark with street lights", "Dark, no street lights":"in the dark without street lights",
+                           "Dusk or dawn":"at dusk or dawn", "Unknown":"with unknown lighting" };
+    const FACTOR_PHRASE = { "Impaired operating":"impaired driving", "Speed-related":"speed", "Right of way":"a right of way violation",
+                            "Improper turning":"improper turning", "Lane departure":"lane departure" };
+    const SEV_WORD = { "Fatal":"fatal", "Severe injury":"serious injury", "Other visible injury":"other visible injury", "Complaint of pain":"complaint of pain" };
+    const list = a => a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")}, and ${a[a.length - 1]}`;
+    const isFiltered = () => F.juris || F.mode || F.sev.size < INJURY_SEV.length || F.from !== DEFAULT_YEARS[0] || F.to !== DEFAULT_YEARS[1]
+      || F.month != null || F.light || F.ctype || F.factor;
+    function describe(n){
+      const sevs = INJURY_SEV.filter(v => F.sev.has(v));
+      const fsOnly = sevs.length === 2 && sevs.every(v => [...S.fatal, ...S.serious].includes(v));
+      const sev = sevs.length === INJURY_SEV.length ? "injury" : fsOnly ? "fatal and serious injury" : sevs.length ? list(sevs.map(v => SEV_WORD[v])) : "";
+      const noun = n === 1 ? "crash" : "crashes";
+      const parts = [`Showing ${n.toLocaleString("en-US")} ${sev ? sev + " " : ""}${noun}`];
+      parts.push(F.from === F.to ? `in ${F.from}` : `from ${F.from} to ${F.to}`);
+      parts.push(F.juris ? `in ${F.juris.startsWith("City of") ? "the " : ""}${F.juris}` : "in the Tahoe Region");
+      if (F.month != null) parts.push(`in ${MONTH_NAMES[F.month - 1]}`);
+      if (F.mode) parts.push(MODE_PHRASE[F.mode] || `involving ${F.mode.toLowerCase()}`);
+      if (F.light) parts.push(LIGHT_PHRASE[F.light] || `with ${F.light.toLowerCase()} lighting`);
+      if (F.ctype) parts.push(`that were ${F.ctype.replace(/\s*\((CA|NV) only\)/, "").toLowerCase()} crashes`);
+      if (F.factor) parts.push(`where ${FACTOR_PHRASE[F.factor] || F.factor.toLowerCase()} was a factor`);
+      return parts.join(" ") + ".";
+    }
+
+    let lastJuris = null;
+    function update(){
+      const recs = filtered(null);
+      const cnt = $("m-count");
+      cnt.textContent = describe(recs.length);
+      cnt.classList.toggle("is-filtered", isFiltered());
+      Object.keys(LINKED).forEach(drawLinked);
+      renderTags();
+      mapApi.setIds(recs.map(r => r.id));
+      if (F.juris !== lastJuris) { lastJuris = F.juris; mapApi.zoomTo(F.juris); }
+    }
+
+    // Severity dropdown: summary shows colored dots and a short label; closes on outside click or Escape
+    const sevBox = $("m-sev");
+    function sevSummary(){
+      const on = [...sevBox.querySelectorAll("input")].filter(i => i.checked);
+      sevBox.querySelector(".dd-dots").innerHTML = on.map(i => i.nextElementSibling.outerHTML).join("");
+      const fsOnly = on.length === 2 && on.every(i => [...S.fatal, ...S.serious].includes(i.value));
+      sevBox.querySelector(".dd-text").textContent = on.length === 4 ? "All severities" : on.length === 0 ? "None selected"
+        : fsOnly ? "Fatal and serious" : on.length === 1 ? on[0].parentElement.textContent.trim() : `${on.length} selected`;
+    }
+    document.addEventListener("click", e => { if (sevBox.open && !sevBox.contains(e.target)) sevBox.open = false; });
+    sevBox.addEventListener("keydown", e => { if (e.key === "Escape" && sevBox.open) { sevBox.open = false; sevBox.querySelector("summary").focus(); } });
+    sevSummary();
+
+    function wireControls(){
+      const years = [...new Set(RECS.map(r => r.year))].sort((a, b) => a - b);
+      years.forEach(y => { $("m-from").add(new Option(y, y)); $("m-to").add(new Option(y, y)); });
+      host.querySelectorAll("[data-map-year]").forEach(e => e.textContent = e.dataset.mapYear === "first" ? years[0] : years[years.length - 1]);
+      CRASH.jurisdictionLabels.forEach(([, label]) => $("m-juris").add(new Option(label, label)));
+      MODE_ORDER.forEach(m => $("m-mode").add(new Option(m, m)));
+      [F.from, F.to] = DEFAULT_YEARS;
+      $("m-juris").addEventListener("change", e => { F.juris = e.target.value; update(); });
+      $("m-from").addEventListener("change", e => { F.from = +e.target.value; if (F.from > F.to) F.to = F.from; syncControls(); update(); });
+      $("m-to").addEventListener("change", e => { F.to = +e.target.value; if (F.to < F.from) F.from = F.to; syncControls(); update(); });
+      $("m-mode").addEventListener("change", e => { F.mode = e.target.value; update(); });
+      sevBox.querySelectorAll("input").forEach(i => i.addEventListener("change", () => {
+        F.sev = new Set([...sevBox.querySelectorAll("input:checked")].map(x => x.value)); sevSummary(); update(); }));
+      sevBox.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
+        F.sev = new Set(b.dataset.preset === "fs" ? [...S.fatal, ...S.serious] : INJURY_SEV); syncControls(); update(); }));
+      const reset = $("m-reset");
+      reset.disabled = false; reset.removeAttribute("title");
+      reset.addEventListener("click", () => {
+        Object.assign(F, { juris:"", mode:"", sev:new Set(INJURY_SEV), month:null, light:null, ctype:null, factor:null });
+        [F.from, F.to] = DEFAULT_YEARS; syncControls(); update();
+      });
+    }
+
+    // Click a bar to filter by it (click again to clear); point to a bar to highlight its crashes on the map.
+    // Runs after the first draw, since Plotly adds event hooks to a chart only once it exists.
+    function wireCharts(){
+      Object.entries(LINKED).forEach(([dim, cfg]) => {
+        const el = $(cfg.el);
+        el.on("plotly_click", ev => {
+          const v = ev.points[0].customdata[0];
+          F[dim] = F[dim] === v ? (dim === "mode" ? "" : null) : v;
+          syncControls(); mapApi.clearHighlight(); update();
+        });
+        el.on("plotly_hover", ev => {
+          const v = ev.points[0].customdata[0];
+          mapApi.highlight(filtered(dim).filter(r => inCat[dim](r, v)).map(r => r.id));
+        });
+        el.on("plotly_unhover", () => mapApi.clearHighlight());
+      });
+    }
+
+    const recordsP = loadRecords();
+    recordsP.then(recs => {
+      // Keep only the latest 10 years in the layer, so the map, filters, and charts all cover the same window
+      const y1 = Math.max(...recs.map(r => r.year)), y0 = y1 - CRASH.windowYears + 1;
+      RECS = recs = recs.filter(r => r.year >= y0 && r.year <= y1);
+      DEFAULT_YEARS = [y0, y1];
+      document.querySelectorAll('[data-stat="years"]').forEach(e => e.textContent = `${y0} to ${y1}`);
+      // Numbers in the What is Vision Zero paragraph follow the data, so they stay right when a new year is loaded
+      const nFatal = recs.filter(r => r.fatal).length, nSerious = recs.filter(r => r.fs && !r.fatal).length, span = y1 - y0 + 1;
+      const stat = { y0, y1, inj:recs.length.toLocaleString("en-US"), fatal:nFatal.toLocaleString("en-US"), serious:nSerious.toLocaleString("en-US"),
+                     avgFatal:Math.round(nFatal / span), avgSerious:Math.round(nSerious / span) };
+      Object.entries(stat).forEach(([k, v]) => document.querySelectorAll(`[data-stat="${k}"]`).forEach(e => e.textContent = v));
+      drawOverview(recs.filter(r => r.year >= y0 && r.year <= y1), y0, y1);
+      rankCategories(recs.filter(r => r.year >= y0 && r.year <= y1));
+      wireControls(); syncControls(); update(); wireCharts();
+      window.__vz = { RECS, F, filtered, update };  // for testing
+    }).catch(err => {
+      console.error("[crash-data]", err);
+      $("chart-status").style.display = "block";
+      $("m-count").textContent = "Crashes could not be loaded.";
+    });
+
+    // ---------- BLOCK crash map: the Crash Data Dashboard's web map, filtered by the shared filters ----------
     (function(){
       // Same web map as the Crash Data Dashboard; popups, symbols, and basemap are maintained in Map Viewer
       const WEBMAP_ID = "bc75860563b6445ab9685d881079d280";
       const sameUrl = (lyr, target) => { const u = String(lyr.url || "") + (lyr.layerId != null && !/\/\d+$/.test(lyr.url || "") ? "/" + lyr.layerId : "");
         return u.replace(/\/+$/, "").toLowerCase() === target.toLowerCase(); };
-      // Mode follows the charts: pedestrian first, then bicycle, then motorcycle
-      const MODE = {
-        ped: "All_Involved LIKE '%Pedestrian%'",
-        bike: "All_Involved LIKE '%Bicycle%' AND All_Involved NOT LIKE '%Pedestrian%'",
-        moto: "All_Involved LIKE '%Motorcycle%' AND All_Involved NOT LIKE '%Pedestrian%' AND All_Involved NOT LIKE '%Bicycle%'",
-        veh: "All_Involved NOT LIKE '%Pedestrian%' AND All_Involved NOT LIKE '%Bicycle%' AND All_Involved NOT LIKE '%Motorcycle%'"
-      };
-      const $ = id => document.getElementById(id);
-      const host = $("crash-map");
-      const fail = msg => { const e = $("m-error"); e.textContent = msg; e.style.display = "block"; $("m-count").textContent = "Crashes could not be loaded."; console.error("[crash-map]", msg); };
+      const fail = msg => { const e = $("m-error"); e.textContent = msg; e.style.display = "block"; console.error("[crash-map]", msg); };
       const addCss = href => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); };
       const addJs = src => new Promise((ok, no) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
-
-      // Severity dropdown: summary shows colored dots and a short label; closes on outside click or Escape
-      const sev = $("m-sev");
-      function sevSummary(){
-        const on = [...sev.querySelectorAll("input")].filter(i => i.checked);
-        sev.querySelector(".dd-dots").innerHTML = on.map(i => i.nextElementSibling.outerHTML).join("");
-        sev.querySelector(".dd-text").textContent = on.length === 4 ? "All severities" : on.length === 0 ? "None selected"
-          : on.length === 1 ? on[0].parentElement.textContent.trim() : `${on.length} selected`;
-      }
-      sev.addEventListener("change", sevSummary);
-      document.addEventListener("click", e => { if (sev.open && !sev.contains(e.target)) sev.open = false; });
-      sev.addEventListener("keydown", e => { if (e.key === "Escape" && sev.open) { sev.open = false; sev.querySelector("summary").focus(); } });
-      sevSummary();
 
       function start(){
         addCss("https://js.arcgis.com/4.31/esri/themes/light/main.css");
         addJs("https://js.arcgis.com/4.31/").then(() => {
-          require(["esri/WebMap","esri/views/MapView","esri/layers/FeatureLayer","esri/widgets/Home","esri/request"], (WebMap, MapView, FeatureLayer, Home, esriRequest) => {
-            // Year bounds from the crash layer itself, so new years appear with no code change
-            esriRequest(CRASH.layer + "/query", { query: { where:"1=1", outStatistics: JSON.stringify([{statisticType:"min",onStatisticField:"Year",outStatisticFieldName:"y0"},{statisticType:"max",onStatisticField:"Year",outStatisticFieldName:"y1"}]), f:"json" }, responseType:"json" })
-            .then(r => {
-              const a = r.data.features[0].attributes, y0 = a.y0 ?? a.Y0, y1 = a.y1 ?? a.Y1;
-              for (let y = y0; y <= y1; y++) { $("m-from").add(new Option(y, y)); $("m-to").add(new Option(y, y)); }
-              host.querySelectorAll("[data-map-year]").forEach(e => e.textContent = e.dataset.mapYear === "first" ? y0 : y1);
-              $("m-from").value = Math.max(y0, y1 - CRASH.windowYears + 1); $("m-to").value = y1;
-              CRASH.jurisdictionLabels.forEach(([name, label]) => $("m-juris").add(new Option(label, name)));
-              build();
-            }).catch(err => fail("The crash map could not reach TRPA's map server (maps.trpa.org). This usually means the server does not allow requests from this website. Details: " + (err && err.message || err)));
-
-            function build(){
-              const map = new WebMap({ portalItem:{ id:WEBMAP_ID } });
-              const view = new MapView({ container:"m-view", map, popup:{ dockEnabled:false },
-                timeZone:"unknown" });  // show crash dates in the layer's own time zone, as recorded
-              view.on("mouse-wheel", e => e.stopPropagation());  // let the page scroll past the map
-              if (window.matchMedia("(max-width: 560px)").matches) view.ui.remove("zoom");
-              view.ui.add(new Home({ view }), "top-left");
-
-              view.when(async () => {
-                await map.loadAll();
-                const crashes = map.allLayers.find(l => l.type === "feature" && sameUrl(l, CRASH.layer));
-                if (!crashes) return fail("The web map does not include the crash layer the charts use (" + CRASH.layer + ").");
-                const boundaries = map.allLayers.find(l => l.type === "feature" && sameUrl(l, CRASH.boundaries)) || new FeatureLayer({ url:CRASH.boundaries });
-                // The filters run in the browser, so the layer must download the fields they use
-                crashes.outFields = [...new Set([...(crashes.outFields || []), "Year", "Crash_Severity", "All_Involved"])];
-                const baseWhere = crashes.definitionExpression || "";  // keep any filter set in the web map
-                const homeView = view.viewpoint.clone();
-                const crashView = await view.whenLayerView(crashes);
-                const shapes = {};  // jurisdiction polygons, fetched once each in the map's coordinate system
-                const shapeOf = name => shapes[name] || (shapes[name] = boundaries.queryFeatures({
-                  where:`${CRASH.boundaryField} = '${name.replace(/'/g, "''")}'`, returnGeometry:true, outSpatialReference:view.spatialReference
-                }).then(fs => fs.features[0] && fs.features[0].geometry));
-
-                const where = () => {
-                  const sev = [...host.querySelectorAll("#m-sev input:checked")].map(i => `'${i.value}'`);
-                  const w = [`Year >= ${+$("m-from").value} AND Year <= ${+$("m-to").value}`,
-                             sev.length ? `Crash_Severity IN (${sev.join(",")})` : "1 = 0"];
-                  if ($("m-mode").value) w.push(`(${MODE[$("m-mode").value]})`);
-                  return w.join(" AND ");
-                };
-                let seq = 0, lastJuris = null;
-                const apply = async () => {
-                  if (+$("m-from").value > +$("m-to").value) $("m-to").value = $("m-from").value;
-                  const me = ++seq, name = $("m-juris").value, w = where();
-                  $("m-count").textContent = "Counting crashes\u2026";
-                  try {
-                    const geometry = name ? await shapeOf(name) : null;
-                    if (me !== seq) return;
-                    // Jurisdiction by location, like the dashboard: crashes inside the selected boundary
-                    crashView.filter = geometry ? { where:w, geometry, spatialRelationship:"intersects" } : { where:w };
-                    if (name !== lastJuris) { lastJuris = name; view.goTo(geometry ? geometry.extent.clone().expand(1.15) : homeView).catch(() => {}); }
-                    const q = { where: baseWhere ? `(${baseWhere}) AND ${w}` : w };
-                    if (geometry) Object.assign(q, { geometry, spatialRelationship:"intersects" });
-                    const n = await crashes.queryFeatureCount(q);
-                    if (me === seq) $("m-count").textContent = `${n.toLocaleString("en-US")} injury crashes shown, ${$("m-from").value} to ${$("m-to").value}`;
-                  } catch (err) { if (me === seq) fail("The crash count could not be loaded. " + (err && err.message || err)); }
-                };
-                host.querySelectorAll("select, input").forEach(el => el.addEventListener("change", apply));
-                // Reset returns every filter to its default: Tahoe Region, latest 10 years, all modes, all severities
-                const defaults = { juris:$("m-juris").value, from:$("m-from").value, to:$("m-to").value, mode:$("m-mode").value };
-                const reset = $("m-reset");
-                reset.disabled = false; reset.removeAttribute("title");
-                reset.addEventListener("click", () => {
-                  $("m-juris").value = defaults.juris; $("m-from").value = defaults.from; $("m-to").value = defaults.to; $("m-mode").value = defaults.mode;
-                  host.querySelectorAll("#m-sev input").forEach(i => i.checked = true); sevSummary();
-                  apply();
-                });
-                apply();
-              }, err => fail("The crash map could not be loaded from ArcGIS Online. " + (err && err.message || err)));
-            }
+          require(["esri/WebMap","esri/views/MapView","esri/layers/FeatureLayer","esri/widgets/Home"], (WebMap, MapView, FeatureLayer, Home) => {
+            const map = new WebMap({ portalItem:{ id:WEBMAP_ID } });
+            const view = new MapView({ container:"m-view", map, popup:{ dockEnabled:false },
+              timeZone:"unknown" });  // show crash dates in the layer's own time zone, as recorded
+            view.on("mouse-wheel", e => e.stopPropagation());  // let the page scroll past the map
+            if (window.matchMedia("(max-width: 560px)").matches) view.ui.remove("zoom");
+            view.ui.add(new Home({ view }), "top-left");
+            view.when(async () => {
+              await map.loadAll();
+              const crashes = map.allLayers.find(l => l.type === "feature" && sameUrl(l, CRASH.layer));
+              if (!crashes) return fail("The web map does not include the crash layer the charts use (" + CRASH.layer + ").");
+              const boundaries = map.allLayers.find(l => l.type === "feature" && sameUrl(l, CRASH.boundaries)) || new FeatureLayer({ url:CRASH.boundaries });
+              const homeView = view.viewpoint.clone();
+              const crashOpacity = crashes.opacity;
+              crashes.opacity = 0;  // hidden until the page's filter is applied, so the full layer never flashes on screen
+              const crashView = await view.whenLayerView(crashes);
+              crashView.filter = { where:"1 = 0" };
+              await recordsP;  // the map shows exactly the crashes the charts count, by ID
+              const nameOf = Object.fromEntries(CRASH.jurisdictionLabels.map(([name, label]) => [label, name]));
+              const shapes = {};
+              const shapeOf = label => shapes[label] || (shapes[label] = boundaries.queryFeatures({
+                where:`${CRASH.boundaryField} = '${String(nameOf[label] || label).replace(/'/g, "''")}'`, returnGeometry:true, outSpatialReference:view.spatialReference
+              }).then(fs => fs.features[0] && fs.features[0].geometry));
+              let hl = null;
+              Object.assign(mapApi, {
+                setIds: ids => { crashView.filter = ids.length ? { objectIds:ids } : { where:"1 = 0" }; crashes.opacity = crashOpacity; },
+                highlight: ids => { if (hl) hl.remove(); hl = ids.length ? crashView.highlight(ids) : null; },
+                clearHighlight: () => { if (hl) { hl.remove(); hl = null; } },
+                zoomTo: label => { (label ? shapeOf(label) : Promise.resolve(null))
+                  .then(g => view.goTo(g ? g.extent.clone().expand(1.15) : homeView)).catch(() => {}); }
+              });
+              update();  // apply the current filters now that the map is ready
+            }, err => fail("The crash map could not be loaded from ArcGIS Online. " + (err && err.message || err)));
           });
         }).catch(() => fail("The map library could not be loaded. Check your connection and reload the page."));
       }
