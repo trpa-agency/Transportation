@@ -362,7 +362,17 @@
               <label class="viz-select"><span>Jurisdiction</span><select id="m-juris"><option value="">Tahoe Region</option></select></label>
               <label class="viz-select"><span>From</span><select id="m-from"></select></label>
               <label class="viz-select"><span>To</span><select id="m-to"></select></label>
-              <label class="viz-select"><span>Mode</span><select id="m-mode"><option value="">All modes</option></select></label>
+              <div class="viz-select"><span id="m-mode-label">Mode</span>
+                <details class="dd" id="m-mode">
+                  <summary aria-labelledby="m-mode-label m-mode-text"><span class="dd-text" id="m-mode-text">All modes</span></summary>
+                  <div class="dd-menu" role="group" aria-labelledby="m-mode-label">
+                    <label><input type="checkbox" value="Vehicle only" checked />Vehicle only</label>
+                    <label><input type="checkbox" value="Motorcycle" checked />Motorcycle</label>
+                    <label><input type="checkbox" value="Pedestrian" checked />Pedestrian</label>
+                    <label><input type="checkbox" value="Bicycle" checked />Bicycle</label>
+                  </div>
+                </details>
+              </div>
               <div class="viz-select"><span id="m-sev-label">Severity</span>
                 <details class="dd" id="m-sev">
                   <summary aria-labelledby="m-sev-label m-sev-text"><span class="dd-dots" aria-hidden="true"></span><span class="dd-text" id="m-sev-text">All severities</span></summary>
@@ -393,7 +403,7 @@
           <figure class="viz">
             <h3>Crashes by mode</h3>
             <div class="plot" id="c-mode" role="img" aria-label="Bar chart of crashes by mode for the current filters"></div>
-            <figcaption>Mode is the most vulnerable party involved: pedestrian, then bicycle, then motorcycle.</figcaption>
+            <figcaption>Mode is the most vulnerable party involved: pedestrian, then bicycle, then motorcycle. For example, if a crash involves a pedestrian and motorcycle, it&rsquo;s counted as a pedestrian crash, so the crash doesn&rsquo;t get double counted.</figcaption>
           </figure>
           <figure class="viz">
             <h3>Crashes by lighting</h3>
@@ -401,7 +411,7 @@
           </figure>
           <figure class="viz wide">
             <h3>Crashes by month</h3>
-            <div class="plot" id="c-month" role="img" aria-label="Bar chart of crashes by month for the current filters"></div>
+            <div class="plot" id="c-month" role="img" aria-label="Line chart of crashes by month for each selected mode"></div>
           </figure>
           <figure class="viz">
             <h3>Crash types</h3>
@@ -598,7 +608,7 @@
     // ---------- BLOCK crash explorer: shared filters, linked charts, map hooks ----------
     const $ = id => document.getElementById(id);
     const host = $("crash-map");
-    const F = { juris:"", from:0, to:0, mode:"", sev:new Set(INJURY_SEV), month:null, light:null, ctype:null, factor:null };
+    const F = { juris:"", from:0, to:0, modes:new Set(MODE_ORDER), sev:new Set(INJURY_SEV), month:null, light:null, ctype:null, factor:null };
     let RECS = [], DEFAULT_YEARS = [0, 0];
     // Crash types and factors are ranked once by their Tahoe Region totals; the order stays put while filtering
     const RANKED = { ctype:TYPE_ORDER, factor:FACTOR_NAMES };
@@ -612,7 +622,7 @@
 
     // A chart ignores its own dimension, so it keeps showing every category while its selection filters everything else
     const pass = (r, ignore) => (!F.juris || r.juris === F.juris) && r.year >= F.from && r.year <= F.to && F.sev.has(r.sev)
-      && (ignore === "mode"   || !F.mode   || r.mode === F.mode)
+      && (ignore === "mode"   || F.modes.has(r.mode))
       && (ignore === "month"  || F.month == null || r.month === F.month)
       && (ignore === "light"  || !F.light  || r.light === F.light)
       && (ignore === "ctype"  || !F.ctype  || r.ctype === F.ctype)
@@ -632,30 +642,57 @@
       ctype:  { el:"c-type",   cats:() => RANKED.ctype, color:() => C.blue, orient:"h", left:200 },
       factor: { el:"c-factor", cats:() => RANKED.factor, color:() => C.red, orient:"h", left:140 }
     };
+    // Crashes by month: one line per selected mode, as crash counts
+    function drawMonthLines(){
+      const recs = filtered("month"), months = MONTH_IDX;
+      const modes = MODE_ORDER.filter(m => F.modes.has(m));
+      const traces = [];
+      modes.forEach(m => {
+        const sub = recs.filter(r => r.mode === m), n = sub.length;
+        if (!n) return;
+        const counts = months.map(mo => sub.filter(r => r.month === mo).length);
+        traces.push({ type:"scatter", mode:"lines+markers", name:`${m} (n = ${n.toLocaleString("en-US")})`, x:MONTHS, y:counts,
+          customdata: months.map((mo, i) => [mo, counts[i], m]),
+          line:{ color:MODE_COLOR[m], width:2.5, shape:"spline", smoothing:0.6 },
+          marker:{ size: months.map(mo => F.month === mo ? 12 : 8), color:MODE_COLOR[m], line:{ color:"#fff", width:2 } },
+          hovertemplate:`${m}: %{y:,} crashes<extra></extra>` });
+      });
+      const sel = F.month == null ? [] : [{ type:"rect", xref:"x", yref:"paper", x0:MONTH_IDX.indexOf(F.month) - 0.45, x1:MONTH_IDX.indexOf(F.month) + 0.45,
+        y0:0, y1:1, layer:"below", line:{ width:0 }, fillcolor:"rgba(4,69,84,0.12)" }];
+      const empty = traces.length ? [] : [{ xref:"paper", yref:"paper", x:0.5, y:0.5, text:"No crashes match these filters", showarrow:false, font:{ size:12, color:C.muted } }];
+      const top = Math.max(5, ...traces.flatMap(t => t.y)) * 1.15;
+      Plotly.react("c-month", traces, layout({ hovermode:"closest", shapes:seasonShapes.concat(sel), annotations:seasonLabels.concat(empty),
+        margin:{ t:28, r:10, b:40, l:52 }, legend:{ orientation:"h", y:-0.16, x:0, font:{ size:11 } },
+        xaxis:{ fixedrange:true, linecolor:C.line, showgrid:false },
+        yaxis:{ gridcolor:C.grid, zeroline:false, fixedrange:true, range:[0, top], tickformat:",", title:{ text:"Crashes", font:{ size:11 } } } }), CONFIG);
+    }
+
     function drawLinked(dim){
+      if (dim === "month") return drawMonthLines();
       const cfg = LINKED[dim], recs = filtered(dim), n = recs.length, sel = F[dim];
       const cats = cfg.cats(), counts = cats.map(c => recs.filter(r => inCat[dim](r, c)).length);
       const labels = cats.map(c => cfg.label ? cfg.label(c) : c);
       const vals = counts.map(v => pct(v, n));
-      const colors = cats.map(c => cfg.color(c)), on = cats.map(c => sel == null || sel === "" || sel === c);
-      const text = counts.map((v, i) => `${vals[i]}% (${v.toLocaleString("en-US")})`);
-      const trace = { type:"bar", customdata:cats.map((c, i) => [c, counts[i]]), text, cliponaxis:false,
+      const colors = cats.map(c => cfg.color(c)), on = cats.map(c => dim === "mode" ? (F.modes.size === MODE_ORDER.length || F.modes.has(c)) : (sel == null || sel === "" || sel === c));
+      // Bars show crash counts, with each bar's share of the filtered crashes in parentheses
+      const text = counts.map((v, i) => `${v.toLocaleString("en-US")} (${vals[i]}%)`);
+      const trace = { type:"bar", customdata:cats.map((c, i) => [c, counts[i], vals[i]]), text, cliponaxis:false,
         textposition:"outside", textfont:{ color:C.ink, size:11 },
         marker:{ color:colors, opacity:on.map(o => o ? 1 : 0.3), line:{ color:"#fff", width:1 } },
-        hovertemplate:"%{customdata[1]:,} crashes (" + (cfg.orient === "h" ? "%{x}" : "%{y}") + "%)<extra></extra>" };
-      const max = Math.max(10, ...vals) * 1.3;
-      const axisTitle = { text:`Percent of ${n.toLocaleString("en-US")} crashes`, font:{ size:11 } };
+        hovertemplate:"%{customdata[1]:,} crashes (%{customdata[2]}%)<extra></extra>" };
+      const max = Math.max(5, ...counts) * 1.35;
+      const axisTitle = { text:`Crashes (of ${n.toLocaleString("en-US")} shown)`, font:{ size:11 } };
       const empty = n ? [] : [{ xref:"paper", yref:"paper", x:0.5, y:0.5, text:"No crashes match these filters", showarrow:false, font:{ size:12, color:C.muted } }];
       if (cfg.orient === "h") {
-        Object.assign(trace, { orientation:"h", y:labels, x:vals });
+        Object.assign(trace, { orientation:"h", y:labels, x:counts });
         Plotly.react(cfg.el, [trace], layout({ showlegend:false, hovermode:"closest", margin:{ t:10, r:80, b:46, l:cfg.left },
-          xaxis:{ ticksuffix:"%", gridcolor:C.grid, fixedrange:true, range:[0, max], title:axisTitle },
+          xaxis:{ gridcolor:C.grid, fixedrange:true, range:[0, max], tickformat:",", title:axisTitle },
           yaxis:{ autorange:"reversed", fixedrange:true, automargin:true }, annotations:empty }), CONFIG);
       } else {
-        Object.assign(trace, { x:labels, y:vals });
+        Object.assign(trace, { x:labels, y:counts });
         Plotly.react(cfg.el, [trace], layout({ showlegend:false, hovermode:"closest", shapes:seasonShapes, annotations:seasonLabels.concat(empty),
           margin:{ t:28, r:10, b:40, l:48 }, xaxis:{ fixedrange:true, linecolor:C.line, showgrid:false },
-          yaxis:{ ticksuffix:"%", gridcolor:C.grid, zeroline:false, fixedrange:true, range:[0, max], title:axisTitle } }), CONFIG);
+          yaxis:{ gridcolor:C.grid, zeroline:false, fixedrange:true, range:[0, max], tickformat:",", title:axisTitle } }), CONFIG);
       }
     }
 
@@ -673,7 +710,8 @@
     }
 
     function syncControls(){
-      $("m-juris").value = F.juris; $("m-from").value = F.from; $("m-to").value = F.to; $("m-mode").value = F.mode;
+      $("m-juris").value = F.juris; $("m-from").value = F.from; $("m-to").value = F.to;
+      $("m-mode").querySelectorAll("input").forEach(i => i.checked = F.modes.has(i.value)); modeSummary();
       $("m-sev").querySelectorAll("input").forEach(i => i.checked = F.sev.has(i.value)); sevSummary();
     }
 
@@ -685,7 +723,7 @@
                             "Improper turning":"improper turning", "Lane departure":"lane departure" };
     const SEV_WORD = { "Fatal":"fatal", "Severe injury":"serious injury", "Other visible injury":"other visible injury", "Complaint of pain":"complaint of pain" };
     const list = a => a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")}, and ${a[a.length - 1]}`;
-    const isFiltered = () => F.juris || F.mode || F.sev.size < INJURY_SEV.length || F.from !== DEFAULT_YEARS[0] || F.to !== DEFAULT_YEARS[1]
+    const isFiltered = () => F.juris || F.modes.size < MODE_ORDER.length || F.sev.size < INJURY_SEV.length || F.from !== DEFAULT_YEARS[0] || F.to !== DEFAULT_YEARS[1]
       || F.month != null || F.light || F.ctype || F.factor;
     function describe(n){
       const sevs = INJURY_SEV.filter(v => F.sev.has(v));
@@ -696,7 +734,10 @@
       parts.push(F.from === F.to ? `in ${F.from}` : `from ${F.from} to ${F.to}`);
       parts.push(F.juris ? `in ${F.juris.startsWith("City of") ? "the " : ""}${F.juris}` : "in the Tahoe Region");
       if (F.month != null) parts.push(`in ${MONTH_NAMES[F.month - 1]}`);
-      if (F.mode) parts.push(MODE_PHRASE[F.mode] || `involving ${F.mode.toLowerCase()}`);
+      if (F.modes.size < MODE_ORDER.length) {
+        const m = MODE_ORDER.filter(x => F.modes.has(x));
+        parts.push(m.length ? "involving " + m.map(x => MODE_PHRASE[x].replace(/^involving /, "")).join(" or ") : "with no modes selected");
+      }
       if (F.light) parts.push(LIGHT_PHRASE[F.light] || `with ${F.light.toLowerCase()} lighting`);
       if (F.ctype) parts.push(`that were ${F.ctype.replace(/\s*\((CA|NV) only\)/, "").toLowerCase()} crashes`);
       if (F.factor) parts.push(`where ${FACTOR_PHRASE[F.factor] || F.factor.toLowerCase()} was a factor`);
@@ -724,21 +765,30 @@
       sevBox.querySelector(".dd-text").textContent = on.length === 4 ? "All severities" : on.length === 0 ? "None selected"
         : fsOnly ? "Fatal and serious" : on.length === 1 ? on[0].parentElement.textContent.trim() : `${on.length} selected`;
     }
-    document.addEventListener("click", e => { if (sevBox.open && !sevBox.contains(e.target)) sevBox.open = false; });
-    sevBox.addEventListener("keydown", e => { if (e.key === "Escape" && sevBox.open) { sevBox.open = false; sevBox.querySelector("summary").focus(); } });
-    sevSummary();
+    // Mode dropdown works the same way, without color dots (the map does not color crashes by mode)
+    const modeBox = $("m-mode");
+    function modeSummary(){
+      const on = [...modeBox.querySelectorAll("input")].filter(i => i.checked);
+      modeBox.querySelector(".dd-text").textContent = on.length === MODE_ORDER.length ? "All modes" : on.length === 0 ? "None selected"
+        : on.length === 1 ? on[0].value : `${on.length} selected`;
+    }
+    [sevBox, modeBox].forEach(box => {
+      document.addEventListener("click", e => { if (box.open && !box.contains(e.target)) box.open = false; });
+      box.addEventListener("keydown", e => { if (e.key === "Escape" && box.open) { box.open = false; box.querySelector("summary").focus(); } });
+    });
+    sevSummary(); modeSummary();
 
     function wireControls(){
       const years = [...new Set(RECS.map(r => r.year))].sort((a, b) => a - b);
       years.forEach(y => { $("m-from").add(new Option(y, y)); $("m-to").add(new Option(y, y)); });
       host.querySelectorAll("[data-map-year]").forEach(e => e.textContent = e.dataset.mapYear === "first" ? years[0] : years[years.length - 1]);
       CRASH.jurisdictionLabels.forEach(([, label]) => $("m-juris").add(new Option(label, label)));
-      MODE_ORDER.forEach(m => $("m-mode").add(new Option(m, m)));
       [F.from, F.to] = DEFAULT_YEARS;
       $("m-juris").addEventListener("change", e => { F.juris = e.target.value; update(); });
       $("m-from").addEventListener("change", e => { F.from = +e.target.value; if (F.from > F.to) F.to = F.from; syncControls(); update(); });
       $("m-to").addEventListener("change", e => { F.to = +e.target.value; if (F.to < F.from) F.from = F.to; syncControls(); update(); });
-      $("m-mode").addEventListener("change", e => { F.mode = e.target.value; update(); });
+      modeBox.querySelectorAll("input").forEach(i => i.addEventListener("change", () => {
+        F.modes = new Set([...modeBox.querySelectorAll("input:checked")].map(x => x.value)); modeSummary(); update(); }));
       sevBox.querySelectorAll("input").forEach(i => i.addEventListener("change", () => {
         F.sev = new Set([...sevBox.querySelectorAll("input:checked")].map(x => x.value)); sevSummary(); update(); }));
       sevBox.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
@@ -746,7 +796,7 @@
       const reset = $("m-reset");
       reset.disabled = false; reset.removeAttribute("title");
       reset.addEventListener("click", () => {
-        Object.assign(F, { juris:"", mode:"", sev:new Set(INJURY_SEV), month:null, light:null, ctype:null, factor:null });
+        Object.assign(F, { juris:"", modes:new Set(MODE_ORDER), sev:new Set(INJURY_SEV), month:null, light:null, ctype:null, factor:null });
         [F.from, F.to] = DEFAULT_YEARS; syncControls(); update();
       });
     }
@@ -758,12 +808,13 @@
         const el = $(cfg.el);
         el.on("plotly_click", ev => {
           const v = ev.points[0].customdata[0];
-          F[dim] = F[dim] === v ? (dim === "mode" ? "" : null) : v;
+          if (dim === "mode") F.modes = F.modes.size === 1 && F.modes.has(v) ? new Set(MODE_ORDER) : new Set([v]);  // one mode, or back to all
+          else F[dim] = F[dim] === v ? null : v;
           syncControls(); mapApi.clearHighlight(); update();
         });
         el.on("plotly_hover", ev => {
-          const v = ev.points[0].customdata[0];
-          mapApi.highlight(filtered(dim).filter(r => inCat[dim](r, v)).map(r => r.id));
+          const [v, , mode] = ev.points[0].customdata;
+          mapApi.highlight(filtered(dim).filter(r => inCat[dim](r, v) && (!mode || r.mode === mode)).map(r => r.id));
         });
         el.on("plotly_unhover", () => mapApi.clearHighlight());
       });
