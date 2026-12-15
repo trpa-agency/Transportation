@@ -122,7 +122,7 @@
     ol.lts-scale .num{grid-row:1 / span 2;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--c);color:var(--on,#fff);font-weight:600;font-size:.88rem;border:3px solid #fff;box-shadow:0 0 0 1px var(--gray-border);}
     /* Level colors match the Bicycle Level of Traffic Stress map */
     ol.lts-scale li.l1{--c:#c5cfdd;--on:#044554;} ol.lts-scale li.l2{--c:#1d33fc;} ol.lts-scale li.l3{--c:#2bcaff;--on:#044554;}
-    ol.lts-scale li.l4{--c:#ffbb00;--on:#044554;} ol.lts-scale li.l45{--c:#ff0004;}
+    ol.lts-scale li.l4{--c:#ffbb00;--on:#044554;} ol.lts-scale li.l45{--c:#ff0004;--on:#111;}
     ol.lts-scale h3{font-size:1rem;margin:.45rem 0 .15rem;}
     ol.lts-scale p{font-size:.92rem;color:var(--gray-text);margin:0;}
     /* ---------- BLOCK list-gallery (roadmap list beside the advisory committee logos) ---------- */
@@ -146,6 +146,17 @@
     figure.viz .plot{height:330px;margin-top:.4rem;}
     figure.viz.wide .plot{height:360px;}
     figure.viz figcaption{font-size:.78rem;color:var(--gray-text);margin-top:.3rem;}
+    /* Chart tables: always available to screen readers; shown on screen when keyboard focus enters them */
+    .chart-table{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
+    .chart-table:focus-within{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:normal;margin-top:.6rem;}
+    .chart-table table{width:100%;border-collapse:collapse;font-size:.82rem;}
+    .chart-table caption{text-align:left;font-size:.78rem;color:var(--gray-text);padding-bottom:.3rem;}
+    .chart-table th,.chart-table td{padding:.3rem .5rem;border-bottom:1px solid var(--gray-border);text-align:left;}
+    .chart-table td.num{text-align:right;font-variant-numeric:tabular-nums;}
+    .chart-table button{font:500 .78rem var(--font);color:var(--brand-dark);background:#fff;border:1px solid var(--gray-border);border-radius:999px;padding:.25rem .7rem;min-height:28px;cursor:pointer;}
+    .chart-table button[aria-pressed="true"]{background:var(--brand-dark);color:#fff;border-color:var(--brand-dark);}
+    .chart-table button{scroll-margin-top:22rem;}
+    .chart-table button:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px;}
     .chart-status{margin-top:1.5rem;padding:1rem 1.2rem;border-radius:var(--radius);background:var(--ct-red-light);color:var(--ct-red-text);display:none;}
 
     /* ---------- BLOCK crash map ---------- */
@@ -296,6 +307,7 @@
             <figure class="viz overview">
               <h3>Fatal and serious injury crashes in the Tahoe Region, <span data-stat="years">2015 to 2024</span></h3>
               <div class="plot" id="c-year" role="img" aria-label="Stacked bar chart of fatal and serious injury crashes by year in the Tahoe Region"></div>
+              <div class="chart-table" id="c-year-table"></div>
               <figcaption>Source: SWITRS and NDOT.</figcaption>
             </figure>
           </div>
@@ -392,9 +404,9 @@
             <p class="map-count" id="m-count" role="status" aria-live="polite">Loading crashes&hellip;</p>
             <div class="filter-tags" id="m-tags" aria-live="polite"></div>
             <div class="map-reset"><button type="button" class="btn-reset" id="m-reset" disabled title="Available once the crash data loads">Reset filters</button></div>
-            <p class="desktop-note">Click a bar in any chart below to filter the map and the other charts, and point to a bar to highlight those crashes on the map. These features work best on a desktop.</p>
+            <p class="desktop-note">Click a bar in any chart below to filter the map and the other charts, and point to a bar to highlight those crashes on the map. These features work best on a desktop. Using a keyboard? Press Tab to reach a data table with filter buttons under each chart.</p>
           </div>
-          <div class="map-frame"><div id="m-view" aria-label="Map of injury crashes in the Lake Tahoe Region"></div>
+          <div class="map-frame"><div id="m-view" role="region" aria-label="Map of injury crashes in the Lake Tahoe Region"></div>
             <p class="map-error" id="m-error" role="alert"></p></div>
           <p class="note">Source: TRPA crash layer (SWITRS and NDOT).</p>
 
@@ -403,24 +415,29 @@
           <figure class="viz">
             <h3>Crashes by mode</h3>
             <div class="plot" id="c-mode" role="img" aria-label="Bar chart of crashes by mode for the current filters"></div>
+              <div class="chart-table" id="c-mode-table"></div>
             <figcaption>Mode is the most vulnerable party involved: pedestrian, then bicycle, then motorcycle. For example, if a crash involves a pedestrian and motorcycle, it&rsquo;s counted as a pedestrian crash, so the crash doesn&rsquo;t get double counted.</figcaption>
           </figure>
           <figure class="viz">
             <h3>Crashes by lighting</h3>
             <div class="plot" id="c-light" role="img" aria-label="Bar chart of crashes by lighting for the current filters"></div>
+              <div class="chart-table" id="c-light-table"></div>
           </figure>
           <figure class="viz wide">
             <h3>Crashes by month</h3>
             <div class="plot" id="c-month" role="img" aria-label="Line chart of crashes by month for each selected mode"></div>
+              <div class="chart-table" id="c-month-table"></div>
           </figure>
           <figure class="viz">
             <h3>Crash types</h3>
             <div class="plot" id="c-type" role="img" aria-label="Bar chart of crash types for the current filters"></div>
+              <div class="chart-table" id="c-type-table"></div>
             <figcaption>Hit object, overturned, and vehicle and pedestrian are California categories. Non-collision is a Nevada category.</figcaption>
           </figure>
           <figure class="viz">
             <h3>Primary crash factors</h3>
             <div class="plot" id="c-factor" role="img" aria-label="Bar chart of primary crash factors for the current filters"></div>
+              <div class="chart-table" id="c-factor-table"></div>
             <figcaption>From the violation recorded on each crash report. A crash can count toward more than one factor.</figcaption>
           </figure>
         </div>
@@ -485,15 +502,17 @@
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script>
     // ---------- BLOCK charts: Chapter 2 figures, drawn from the live summary below ----------
-    const C = { blue:"#2B94D1", teal:"#044554", red:"#BA5B53", green:"#98CA4D", sage:"#54746A", gold:"#E4CB3F", gray:"#C9D1D5",
+    const C = { blue:"#2B94D1", teal:"#044554", red:"#BA5B53", green:"#98CA4D", greenMark:"#7A9A2E", sage:"#54746A", gold:"#E4CB3F", gray:"#C9D1D5",
                 ink:"#044554", muted:"#5F6B72", grid:"#E6ECEE", line:"#DCE3E6" };
     // Fixed hue per entity, validated for colorblind separation in this stacking order
-    const MODE_COLOR = { "Vehicle only":C.teal, "Motorcycle":C.blue, "Pedestrian":C.red, "Bicycle":C.green,
+    const MODE_COLOR = { "Vehicle only":C.teal, "Motorcycle":C.blue, "Pedestrian":C.red, "Bicycle":C.greenMark,
                          "Vehicle or motorcycle only":C.teal, "Pedestrian involved":C.red, "Bicycle involved":C.green };
     // Severity colors match the Lake Tahoe Crash Data Dashboard
     const SEV = { fatal:"#d11919", serious:"#fa7e02", visible:"#4074cf", pain:"#f0f024" };
-    const SEV_ALPHA = 0.75;  // softens the dashboard colors on the page
-    const soften = (hex, a = SEV_ALPHA) => `rgba(${[1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(",")},${a})`;
+    // Chart fills for the overview: full-strength dashboard red, and a slightly deeper orange so both meet 3:1 on white
+    const SEV_CHART = { fatal:SEV.fatal, serious:"#e87400" };
+    // Each mode line also gets its own dash, so lines are told apart without relying on color
+    const MODE_DASH = { "Vehicle only":"solid", "Motorcycle":"dash", "Pedestrian":"dot", "Bicycle":"dashdot" };
     const LIGHT_COLOR = { "Daylight":C.gold, "Dark, street lights":C.blue, "Dark, no street lights":C.teal, "Dusk or dawn":C.sage, "Unknown":C.gray };
     const FONT = "Lexend Deca, system-ui, sans-serif";
     const MONTHS = ["Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
@@ -595,14 +614,18 @@
       const serious = years.map(y => sub.filter(r => r.year === y && !r.fatal).length);
       const tot = years.map((_, i) => fatal[i] + serious[i]);
       Plotly.react("c-year", [
-        { type:"bar", name:"Serious injury", x:years, y:serious, marker:{ color:soften(SEV.serious), line:{ color:"#fff", width:2 } },
-          text:serious.map(v => v >= 3 ? v : ""), textposition:"inside", insidetextanchor:"middle", textangle:0, textfont:{ color:C.ink }, hovertemplate:"%{y} serious injury<extra></extra>" },
-        { type:"bar", name:"Fatal", x:years, y:fatal, marker:{ color:soften(SEV.fatal), line:{ color:"#fff", width:2 } },
+        { type:"bar", name:"Serious injury", x:years, y:serious, marker:{ color:SEV_CHART.serious, line:{ color:"#fff", width:2 } },
+          text:serious.map(v => v >= 3 ? v : ""), textposition:"inside", insidetextanchor:"middle", textangle:0, textfont:{ color:"#111" }, hovertemplate:"%{y} serious injury<extra></extra>" },
+        { type:"bar", name:"Fatal", x:years, y:fatal, marker:{ color:SEV_CHART.fatal, line:{ color:"#fff", width:2 } },
           text:fatal.map(v => v >= 4 ? v : ""), textposition:"inside", insidetextanchor:"middle", textangle:0, textfont:{ color:"#fff" }, hovertemplate:"%{y} fatal<extra></extra>" }
       ], layout({ barmode:"stack", hovermode:"x unified", margin:{ t:10, r:10, b:40, l:44 }, legend:{ orientation:"h", y:-0.2, x:0, traceorder:"reversed", font:{ size:11 } },
         xaxis:{ dtick:1, fixedrange:true, linecolor:C.line },
         yaxis:{ gridcolor:C.grid, zeroline:false, fixedrange:true, rangemode:"tozero", range:[0, Math.max(4, ...tot) * 1.15], title:{ text:"Crashes", font:{ size:11 } } },
         annotations: years.map((x, i) => ({ x, y:tot[i], text:`<b>${tot[i]}</b>`, showarrow:false, yanchor:"bottom", font:{ size:12, color:C.ink } })) }), CONFIG);
+      $("c-year-table").innerHTML = `<table><caption>Fatal and serious injury crashes by year, Tahoe Region</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col">Fatal</th><th scope="col">Serious injury</th><th scope="col">Total</th></tr></thead><tbody>`
+        + years.map((y, i) => `<tr><th scope="row">${y}</th><td class="num">${fatal[i]}</td><td class="num">${serious[i]}</td><td class="num">${tot[i]}</td></tr>`).join("")
+        + "</tbody></table>";
     }
 
     // ---------- BLOCK crash explorer: shared filters, linked charts, map hooks ----------
@@ -653,7 +676,7 @@
         const counts = months.map(mo => sub.filter(r => r.month === mo).length);
         traces.push({ type:"scatter", mode:"lines+markers", name:`${m} (n = ${n.toLocaleString("en-US")})`, x:MONTHS, y:counts,
           customdata: months.map((mo, i) => [mo, counts[i], m]),
-          line:{ color:MODE_COLOR[m], width:2.5, shape:"spline", smoothing:0.6 },
+          line:{ color:MODE_COLOR[m], width:2.5, shape:"spline", smoothing:0.6, dash:MODE_DASH[m] },
           marker:{ size: months.map(mo => F.month === mo ? 12 : 8), color:MODE_COLOR[m], line:{ color:"#fff", width:2 } },
           hovertemplate:`${m}: %{y:,} crashes<extra></extra>` });
       });
@@ -673,12 +696,13 @@
       const cats = cfg.cats(), counts = cats.map(c => recs.filter(r => inCat[dim](r, c)).length);
       const labels = cats.map(c => cfg.label ? cfg.label(c) : c);
       const vals = counts.map(v => pct(v, n));
-      const colors = cats.map(c => cfg.color(c)), on = cats.map(c => dim === "mode" ? (F.modes.size === MODE_ORDER.length || F.modes.has(c)) : (sel == null || sel === "" || sel === c));
+      const colors = cats.map(c => cfg.color(c)), allOn = dim === "mode" ? F.modes.size === MODE_ORDER.length : (sel == null || sel === ""), on = cats.map(c => dim === "mode" ? (F.modes.size === MODE_ORDER.length || F.modes.has(c)) : (sel == null || sel === "" || sel === c));
       // Bars show crash counts, with each bar's share of the filtered crashes in parentheses
       const text = counts.map((v, i) => `${v.toLocaleString("en-US")} (${vals[i]}%)`);
       const trace = { type:"bar", customdata:cats.map((c, i) => [c, counts[i], vals[i]]), text, cliponaxis:false,
         textposition:"outside", textfont:{ color:C.ink, size:11 },
-        marker:{ color:colors, opacity:on.map(o => o ? 1 : 0.3), line:{ color:"#fff", width:1 } },
+        marker:{ color:colors, opacity:on.map(o => o ? 1 : 0.3),
+          line:{ color:on.map((o, i) => o && !allOn ? C.teal : "#fff"), width:on.map(o => o && !allOn ? 2 : 1) } },
         hovertemplate:"%{customdata[1]:,} crashes (%{customdata[2]}%)<extra></extra>" };
       const max = Math.max(5, ...counts) * 1.35;
       const axisTitle = { text:`Crashes (of ${n.toLocaleString("en-US")} shown)`, font:{ size:11 } };
@@ -750,7 +774,7 @@
       const cnt = $("m-count");
       cnt.textContent = describe(recs.length);
       cnt.classList.toggle("is-filtered", isFiltered());
-      Object.keys(LINKED).forEach(drawLinked);
+      Object.keys(LINKED).forEach(d => { drawLinked(d); renderTable(d); });
       renderTags();
       mapApi.setIds(recs.map(r => r.id));
       if (F.juris !== lastJuris) { lastJuris = F.juris; mapApi.zoomTo(F.juris); }
@@ -803,14 +827,55 @@
 
     // Click a bar to filter by it (click again to clear); point to a bar to highlight its crashes on the map.
     // Runs after the first draw, since Plotly adds event hooks to a chart only once it exists.
+    // Applies a chart selection: one mode (or back to all), or toggles a month, lighting, crash type, or factor
+    function pick(dim, v){
+      if (dim === "mode") F.modes = F.modes.size === 1 && F.modes.has(v) ? new Set(MODE_ORDER) : new Set([v]);
+      else F[dim] = F[dim] === v ? null : v;
+      syncControls(); mapApi.clearHighlight(); update();
+    }
+
+    // Data tables for the linked charts. Each row has a button that applies the same filter as clicking the bar,
+    // so every chart filter works from the keyboard and with a screen reader.
+    const fmt = n => n.toLocaleString("en-US");
+    function renderTable(dim){
+      const cfg = LINKED[dim], box = $(cfg.el + "-table");
+      const focused = box.contains(document.activeElement) ? document.activeElement.dataset.v : null;
+      const title = box.closest("figure").querySelector("h3").textContent;
+      const isOn = c => dim === "mode" ? F.modes.size < MODE_ORDER.length && F.modes.has(c) : F[dim] === c;
+      const btn = (c, label) => `<button type="button" data-v="${c}" aria-pressed="${isOn(c)}" aria-label="Filter to ${label}">Filter</button>`;
+      let html;
+      if (dim === "month") {
+        const recs = filtered("month"), modes = MODE_ORDER.filter(m => F.modes.has(m));
+        html = `<table><caption>${title}, by mode. Use the buttons to filter by month.</caption><thead><tr><th scope="col">Month</th>`
+          + modes.map(m => `<th scope="col">${m}</th>`).join("") + `<th scope="col">Total</th><th scope="col">Filter</th></tr></thead><tbody>`
+          + MONTH_IDX.map(mo => {
+              const per = modes.map(m => recs.filter(r => r.month === mo && r.mode === m).length);
+              const name = MONTH_NAMES[mo - 1];
+              return `<tr><th scope="row">${name}</th>` + per.map(v => `<td class="num">${fmt(v)}</td>`).join("")
+                + `<td class="num">${fmt(per.reduce((a, b) => a + b, 0))}</td><td>${btn(mo, name)}</td></tr>`;
+            }).join("") + "</tbody></table>";
+      } else {
+        const recs = filtered(dim), n = recs.length;
+        html = `<table><caption>${title}, ${fmt(n)} crashes shown. Use the buttons to filter.</caption>
+          <thead><tr><th scope="col">Category</th><th scope="col">Crashes</th><th scope="col">Percent</th><th scope="col">Filter</th></tr></thead><tbody>`
+          + cfg.cats().map(c => {
+              const v = recs.filter(r => inCat[dim](r, c)).length;
+              return `<tr><th scope="row">${c}</th><td class="num">${fmt(v)}</td><td class="num">${pct(v, n)}%</td><td>${btn(c, c)}</td></tr>`;
+            }).join("") + "</tbody></table>";
+      }
+      box.innerHTML = html;
+      if (focused != null) { const b = box.querySelector(`button[data-v="${CSS.escape(focused)}"]`); if (b) b.focus(); }
+    }
+    Object.entries(LINKED).forEach(([dim, cfg]) => $(cfg.el + "-table").addEventListener("click", e => {
+      const b = e.target.closest("button[data-v]"); if (!b) return;
+      pick(dim, dim === "month" ? +b.dataset.v : b.dataset.v);
+    }));
+
     function wireCharts(){
       Object.entries(LINKED).forEach(([dim, cfg]) => {
         const el = $(cfg.el);
         el.on("plotly_click", ev => {
-          const v = ev.points[0].customdata[0];
-          if (dim === "mode") F.modes = F.modes.size === 1 && F.modes.has(v) ? new Set(MODE_ORDER) : new Set([v]);  // one mode, or back to all
-          else F[dim] = F[dim] === v ? null : v;
-          syncControls(); mapApi.clearHighlight(); update();
+          pick(dim, ev.points[0].customdata[0]);
         });
         el.on("plotly_hover", ev => {
           const [v, , mode] = ev.points[0].customdata;
