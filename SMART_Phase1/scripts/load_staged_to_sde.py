@@ -33,7 +33,10 @@ from __future__ import annotations
 import argparse
 import csv
 import sys
-from datetime import datetime
+# Aliased import: importing arcpy can inject a `datetime` module reference
+# into the running script's namespace, clobbering `from datetime import
+# datetime`. The underscored alias is safe from that.
+from datetime import datetime as _datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,7 +110,7 @@ def converters_for(table_path: str, columns: list[str], arcpy):
     for col in columns:
         ftype = types[col]
         if ftype == "Date":
-            convs[col] = lambda v: datetime.fromisoformat(v) if v else None
+            convs[col] = lambda v: _datetime.fromisoformat(v) if v else None
         elif ftype in ("Integer", "SmallInteger", "BigInteger"):
             convs[col] = lambda v: int(float(v)) if v else None
         elif ftype in ("Double", "Single"):
@@ -154,7 +157,7 @@ def load_table(table_path: str, columns: list[str], rows: list[dict],
             editor.stopOperation()
             editor.stopEditing(save_changes=True)
         except Exception:
-            editor.stopOperation()
+            editor.abortOperation()
             editor.stopEditing(save_changes=False)
             raise
     else:
